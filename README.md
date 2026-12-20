@@ -1,5 +1,7 @@
 # Young–Euler–Lagrange window inequalities, the two-sided asymptotic interval $[m^{1/m},\,p^{1/p}q^{1/q}]$, and non-extremality of the unweighted shift on $\ell_p^n$
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460425.svg)](https://doi.org/10.5281/zenodo.25460425)
+
 Paper and Lean 4 formalisation by Dmitry Serikov (`dmitry.serikoff@gmail.com`).
 
 - `paper/lp_shift_young_euler_lagrange_bounds.pdf`, with its LaTeX source (`paper/lp_shift_young_euler_lagrange_bounds.tex`) and bibliography (`paper/references.bib`).
