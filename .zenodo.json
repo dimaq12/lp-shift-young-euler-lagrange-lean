@@ -1,0 +1,26 @@
+{
+  "title": "Young-Euler-Lagrange window inequalities, the two-sided asymptotic interval [m^(1/m), p^(1/p) q^(1/q)], and non-extremality of the unweighted shift on l_p^n (paper and Lean 4 formalisation)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Serikov, Dmitry"
+    }
+  ],
+  "keywords": [
+    "spatial numerical range",
+    "Crouzeix constant",
+    "weighted shift",
+    "Young inequality",
+    "Euler-Lagrange multipliers",
+    "von Neumann inequality",
+    "discrete Parseval identity",
+    "Sz.-Nagy-Foias model",
+    "quadratic chirp",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "description": "Paper and Lean 4 formalisation (Lean v4.36.0, Mathlib v4.36.0). For truncated weighted forward shifts on l_p^n (1 < p < infinity, q = p/(p-1), alpha_p = |1/p - 1/2|, m = min(p, q)), we replace the constant e in the spatial-numerical-range functional calculus bound by the Young-Euler-Lagrange window sub-product constant p^(1/p) q^(1/q) <= 2 (with strict inequality p^(1/p) q^(1/q) < 2 for p != 2), enclose the asymptotic weighted-shift constant Lambda_ws(p) inside the two-sided interval 1 < m^(1/m) <= Lambda_ws(p) <= p^(1/p) q^(1/q) <= 2, and determine the exact Hilbert-space value Lambda_ws(2) = 2. At a maximiser of the nonnegative shift pairing, an exact cancellation of coordinate exponents turns the Euler-Lagrange partition of unity into a telescoping window sub-product bound prod(w_k/r) <= p^(1/p) q^(1/q), attained at every window length M >= 2 on the two-sidedly boosted window (p^(1/p), 1, ..., 1, q^(1/q)). Von Neumann's inequality for contractive weighted shifts is proved from scratch via discrete Parseval on roots of unity and the finite nilpotent Sz.-Nagy-Foias diagonal-defect model. Pairing a shifted Gaussian-tapered quadratic chirp with one-sided Young-boosted weights proves n^(-alpha_p) C^W(S_n) -> 1 alongside Lambda_ws(p) >= m^(1/m) > 1, establishing strict asymptotic non-extremality of the unweighted shift S_n for every 1 < p < infinity. In dimension two, affine polynomials achieve the exact constant p^(1/p) q^(1/q), whereas Taylor truncations of Blaschke factors strictly exceed it for every p != 2 (proved in the paper, not formalised in Lean). All 591 public declarations across six modules are audited by AxiomAudit.lean to depend solely on subsets of {propext, Classical.choice, Quot.sound}, with zero sorry, zero custom axioms, and zero native_decide."
+}

@@ -1,0 +1,1724 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Young-Euler-Lagrange window inequalities, the two-sided asymptotic interval, and non-extremality of the unweighted shift on l\_p\textasciicircum{}n},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\tolerance=1500
+\emergencystretch=3em
+\hyphenpenalty=400
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\cD}{\overline{\mathbb{D}}}
+\newcommand{\Wp}{W_p}
+\newcommand{\CW}{C^{W}}
+\newcommand{\Kp}{\kappa_p}
+\newcommand{\Lws}{\Lambda_{\mathrm{ws}}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\diag}{diag}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title[Young--Euler--Lagrange bounds for weighted shifts on \texorpdfstring{$\ell_p^n$}{l\_p\textasciicircum{}n}]{Young--Euler--Lagrange window inequalities, the two-sided asymptotic interval \texorpdfstring{$[m^{1/m},\,p^{1/p}q^{1/q}]$}{[m\textasciicircum{}(1/m), p\textasciicircum{}(1/p) q\textasciicircum{}(1/q)]}, and non-extremality of the unweighted shift on \texorpdfstring{$\ell_p^n$}{l\_p\textasciicircum{}n}}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 47A12, 47A60; Secondary 15A60, 26D15, 47B37, 68V20}
+\keywords{spatial numerical range, Bauer field of values, Crouzeix constant, weighted truncated shift, Young's inequality, Euler--Lagrange equations, weighted arithmetic--geometric mean inequality, von Neumann's inequality, Gaussian-tapered quadratic chirp, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+Let $1<p<\infty$, let $q=p/(p-1)$, put $\alpha_p=\abs{1/p-1/2}$ and $m=\min(p,q)\in(1,2]$, and let $\Wp(T)=\{\ip{Tx}{J_px}:\norm{x}_p=1\}$ denote the spatial numerical range of an operator $T$ on $\ell_p^n$, where $J_p$ is the coordinate duality map. For the unweighted truncated shift $S_n$ on $\ell_p^n$, M\"uller and Tomilov proved $c\,n^{\alpha_p}\le\CW(S_n)\le e\,n^{\alpha_p}$ with $e\approx 2.71828$, and the upper bound $e\,n^{\alpha_p}$ extends to positive weighted shifts $S_w$. We replace $e$ in the spatial Crouzeix-type inequality $\norm{f(S_w)}_{p\to p}\le K\sup_{\Wp(S_w)}\abs f$ by the dimension-free window sub-product constant $p^{1/p}q^{1/q}\le 2$ (with strict inequality $p^{1/p}q^{1/q}<2$ for $p\ne2$), enclose the asymptotic weighted-shift constant $\Lws(p)=\limsup_{n\to\infty}\sup_{w>0}n^{-\alpha_p}\CW(S_w)$ inside the non-degenerate two-sided Young--Euler--Lagrange interval
+\[
+1\ <\ m^{1/m}\ \le\ \liminf_{n\to\infty}\sup_{w>0}\frac{\CW(S_w)}{n^{\alpha_p}}\ \le\ \Lws(p)\ \le\ p^{1/p}q^{1/q}\ \le\ 2 ,
+\]
+and determine the exact Hilbert-space value $\Lws(2)=2$. On the upper side, at an interior maximiser of $\sum_k w_kx_kx_{k+1}^{p-1}$ on the nonnegative $\ell_p$ unit sphere the Lagrange multiplier coincides with the maximum $r$ itself, and the normalised edge shares $u_k,v_k$ satisfy a partition of unity $u_0=1$, $v_{M-2}=1$, $u_k+v_{k-1}=1$ alongside the coordinate-free identity $(pu_k)^{1/p}(qv_k)^{1/q}=w_k/r$, where the powers of every coordinate cancel identically because $(p-1)/p=1/q$. Telescoping any sub-window product and applying weighted AM--GM to each internal pair collapses all interior factors to~$1$, leaving $\prod_{k=i}^{j-1}(w_k/r)\le p^{1/p}q^{1/q}\le 2$ (with equality on the right if and only if $p=2$), attained at every window length $M\ge 2$ on the two-sidedly boosted window $(p^{1/p},1,\dots,1,q^{1/q})$. Combining this bound with a prefix-maximum diagonal similarity, an elementary $\ell_p/\ell_2$ norm comparison, and an elementary proof of von Neumann's inequality for contractive weighted shifts via discrete Parseval and the finite nilpotent Sz.-Nagy--Foia\c{s} diagonal-defect model gives $\CW(S_w)\le p^{1/p}q^{1/q}\,n^{\alpha_p}\le 2\,n^{\alpha_p}$. On the lower side, pairing a zero-constant-term shifted Gaussian-tapered quadratic chirp with one-sided Young-boosted weights proves $\lim_{n\to\infty}n^{-\alpha_p}\CW(S_n)=1$ alongside $\Lws(p)\ge m^{1/m}>1$, establishing strict asymptotic non-extremality of the unweighted shift $S_n$ for every $1<p<\infty$. In dimension two we prove the exact constant $p^{1/p}q^{1/q}$ on affine polynomials and show via transposition duality and Blaschke Taylor truncations (proved in the text, not formalised) that general polynomials strictly exceed $p^{1/p}q^{1/q}$ for every $p\ne2$. All main theorems are formalised in Lean~4 over Mathlib ($591$ audited public declarations, standard axioms only, zero \texttt{sorry} and zero \texttt{native\_decide}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The setting}
+Fix $1<p<\infty$ and write
+\begin{equation}\label{eq:conj}
+q=\frac{p}{p-1},\qquad\text{so that }\ \frac1p+\frac1q=1\ \text{ and }\ \frac{p-1}{p}=\frac1q,
+\end{equation}
+for the conjugate exponent, and put
+\begin{equation}\label{eq:alpha}
+\alpha_p=\Bigl\lvert\frac1p-\frac12\Bigr\rvert .
+\end{equation}
+Let $\ell_p^n$ denote $\CC^n$ with the norm $\norm{x}_p=\bigl(\sum_{j<n}\abs{x_j}^p\bigr)^{1/p}$. For $1<p<\infty$ every unit vector $x$ of $\ell_p^n$ has a unique norming functional, namely $y\mapsto\sum_j y_j\overline{x_j}\abs{x_j}^{p-2}$, and we write $J_p(x)_j=\overline{x_j}\abs{x_j}^{p-2}$ (with the convention $J_p(x)_j=0$ when $x_j=0$) for the associated duality map. The \emph{spatial numerical range} of $T\in\mathcal L(\ell_p^n)$ is
+\begin{equation}\label{eq:Wp}
+\Wp(T)=\bigl\{\ip{Tx}{J_px}:\norm{x}_p=1\bigr\}\subseteq\CC .
+\end{equation}
+For $p=2$ this is the classical field of values of Toeplitz \cite{Toeplitz1918} and Hausdorff \cite{Hausdorff1919}; for general normed spaces the construction goes back to Bauer \cite{Bauer1962}, Lumer \cite{Lumer1961} and Bohnenblust and Karlin \cite{BohnenblustKarlin1955}, and the standard references are the two volumes of Bonsall and Duncan \cite{BonsallDuncan1971,BonsallDuncan1973} and the monograph of Gustafson and Rao \cite{GustafsonRao1997}.
+
+The quantity we bound is the \emph{individual Crouzeix ratio}
+\begin{equation}\label{eq:CW}
+\CW(T)=\sup\Bigl\{\frac{\norm{f(T)}_{p\to p}}{\sup_{z\in\Wp(T)}\abs{f(z)}}\;:\;f\in\CC[z],\ \sup_{z\in\Wp(T)}\abs{f(z)}>0\Bigr\},
+\end{equation}
+equivalently the least constant $K$ for which $\norm{f(T)}_{p\to p}\le K\sup_{\Wp(T)}\abs f$ holds for every polynomial $f$. On a Hilbert space the analogous question is Crouzeix's conjecture \cite{Crouzeix2004,Crouzeix2007}: the numerical range is a $2$-spectral set. The constant $1+\sqrt2$ of Crouzeix and Palencia \cite{CrouzeixPalencia2017} stood for a decade, and the conjectured value $2$ has recently been reached \cite{Jin2026,LoristSchwenninger2026}. Outside Hilbert space the picture is different: already in finite dimensions the ratio grows with the dimension, and the growth rate depends on $p$.
+
+\subsection*{The problem and the constant \texorpdfstring{$e$}{e}}
+Let $S_w$ be the truncated weighted forward shift on $\ell_p^n$,
+\begin{equation}\label{eq:shiftdef}
+S_we_j=w_je_{j+1}\quad(0\le j\le n-2),\qquad S_we_{n-1}=0,
+\end{equation}
+and let $S_n=S_{(1,\dots,1)}$ be the unweighted one. For the unweighted shift $S_n$, M\"uller and Tomilov \cite[\S5.6, Proposition~5.15; \S4.6, Proposition~4.16 in v1]{MullerTomilov2026} recorded that there is an absolute constant $c>0$ (deduced from \cite[Theorem~4.3]{BlazhkoEtAl2024}) such that
+\begin{equation}\label{eq:mt}
+c\,n^{\alpha_p}\ \le\ \CW(S_n)\ \le\ e\,n^{\alpha_p},\qquad e\approx 2.71828,
+\end{equation}
+and asked \cite[Question~5.17; Question~4.18 in v1]{MullerTomilov2026} whether the supremum $\CW_{n,p}=\sup_{T\in\mathcal L(\ell_p^n)}\CW(T)$ obeys a bound of the same shape. In the author's earlier archive \cite{SerikovLpSpatial2026}, the upper bound $\CW(S_w)\le e\,n^{\alpha_p}$ was extended to arbitrary positive weighted shifts on $\ell_p^n$ and the unweighted limit $\lim_{n\to\infty}n^{-\alpha_p}\CW(S_n)=1$ was established, while on Hilbert space ($p=2$) Choi \cite[Lemma~2 and Theorem~4]{Choi2013} (see also Crouzeix and Greenbaum \cite[Lemma~1 and Theorem~2]{CrouzeixGreenbaum2025}) proved $\CW(S_w)\le 2$. Writing
+\begin{equation}\label{eq:Lambda}
+\Lws(p)=\limsup_{n\to\infty}\ \sup_{w>0}\ \frac{\CW(S_w)}{n^{\alpha_p}},
+\end{equation}
+where $w>0$ runs over all sequences with strictly positive effective weights $w_0,\dots,w_{n-2}>0$ on $\ell_p^n$, the only dimension-free general-$p$ upper bound previously available for $\Lws(p)$ carried the constant $e$.
+
+\subsection*{Main results}
+The first result is a purely variational inequality about windows of positive weights; it is the engine of everything else. For a window of length $M\ge2$ with weights $w_0,\dots,w_{M-2}>0$ put
+\begin{equation}\label{eq:F}
+F(x)=\sum_{k=0}^{M-2}w_kx_kx_{k+1}^{p-1},\qquad
+\Sigma_{p,M}=\Bigl\{x\in\RR^M:x_k\ge0,\ \sum_{k<M}x_k^p=1\Bigr\},
+\end{equation}
+and let $r=\max_{\Sigma_{p,M}}F$. By Proposition~\ref{prop:radius} below, $r$ is exactly the spatial numerical radius $\max_{z\in\Wp(S_w)}\abs z$.
+
+\begin{theorem}[The Euler--Lagrange window sub-product inequality]\label{thm:A}
+Let $1<p<\infty$, let $M\ge2$ and let $w_0,\dots,w_{M-2}>0$. With $r=\max_{\Sigma_{p,M}}F>0$ one has
+\[
+\prod_{k=i}^{j-1}\frac{w_k}{r}\ \le\ p^{1/p}q^{1/q}\ \le\ 2
+\qquad\text{for all }0\le i<j\le M-1,
+\]
+and $p^{1/p}q^{1/q}=2$ exactly at $p=2$.
+\end{theorem}
+
+The constant cannot be lowered, at any window length.
+
+\begin{theorem}[Sharpness at every length]\label{thm:B}
+Let $1<p<\infty$ and $M\ge3$, and let
+\[
+w^\flat_0=p^{1/p},\qquad w^\flat_k=1\ \ (1\le k\le M-3),\qquad w^\flat_{M-2}=q^{1/q}.
+\]
+Then $\max_{\Sigma_{p,M}}F=1$, the maximum being attained in the interior at
+\[
+y_0^{\,p}=\frac{1/p}{M-1},\qquad y_k^{\,p}=\frac{1}{M-1}\ \ (1\le k\le M-2),\qquad y_{M-1}^{\,p}=\frac{1/q}{M-1},
+\]
+and $\prod_{k=0}^{M-2}(w^\flat_k/r)=p^{1/p}q^{1/q}$. For $M=2$ the two boosts coincide on the single weight $w_0=p^{1/p}q^{1/q}$, for which again $r=1$ and $w_0/r=p^{1/p}q^{1/q}$; in fact at $M=2$ every weight attains the bound.
+\end{theorem}
+
+The main theorem replaces the constant $e$ of \eqref{eq:mt}.
+
+\begin{theorem}[Weighted-shift Crouzeix bound on $\ell_p^n$]\label{thm:C}
+Let $1<p<\infty$, let $n\ge2$ and let $w_0,\dots,w_{n-2}>0$. Then for every polynomial $f$,
+\[
+\norm{f(S_w)}_{p\to p}\ \le\ p^{1/p}q^{1/q}\,n^{\alpha_p}\,\sup_{z\in\Wp(S_w)}\abs{f(z)} ,
+\]
+so that
+\[
+\CW(S_w)\ \le\ p^{1/p}q^{1/q}\,n^{\alpha_p}\ \le\ 2\,n^{\alpha_p}.
+\]
+\end{theorem}
+
+Finally, pairing one-sided Young-boosted shifts with a zero-constant-term shifted Gaussian-tapered quadratic chirp pins down both the unweighted shift $S_n$ and the lower end of the asymptotic weighted-shift constant $\Lws(p)$.
+
+\begin{theorem}[Two-sided Young--Euler--Lagrange interval and non-extremality of $S_n$]\label{thm:D}
+Let $1<p<\infty$ and put $m=\min(p,q)\in(1,2]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item For the unweighted truncated shift $S_n$,
+\[
+\CW(S_n)\ \le\ \Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p}\quad(n\ge2)
+\qquad\text{and}\qquad
+\lim_{n\to\infty}\frac{\CW(S_n)}{n^{\alpha_p}}\ =\ 1 .
+\]
+\item Across positive weight sequences ($w_k>0$ for $k+1<n$),
+\[
+1\ <\ m^{1/m}\ \le\ \liminf_{n\to\infty}\sup_{w>0}\frac{\CW(S_w)}{n^{\alpha_p}}
+\ \le\ \Lws(p)\ \le\ p^{1/p}q^{1/q}\ \le\ 2\ <\ e,
+\]
+with strict inequality $p^{1/p}q^{1/q}<2$ whenever $p\ne2$. At $p=2$ one has $\sup_{w>0}\CW(S_w)=2$ for every $n\ge2$, and consequently $\liminf_{n\to\infty}\sup_{w>0}\CW(S_w)=\Lws(2)=2$.
+\item Consequently, the unweighted truncated shift $S_n$ is strictly non-extremal among weighted shifts for \emph{every} $1<p<\infty$: for all sufficiently large $n$ there exists a positive weight sequence $w$ with $\Wp(S_w)\subseteq\cD$ and
+\[
+\CW(S_w)\ \ge\ \frac{1+m^{1/m}}{2}\,\CW(S_n)\ >\ \CW(S_n) .
+\]
+\end{enumerate}
+\end{theorem}
+
+Notice that Theorem~\ref{thm:D}(iii) requires no restriction $p\ne2$: at $p=2$ one has $\alpha_2=0$ and $\CW(S_n)\to1$, whereas the one-sidedly boosted shift $w=(\sqrt2,1,\dots,1)$ satisfies $\Wp(S_w)\subseteq\cD$ and achieves $\liminf_{n\to\infty}\CW(S_w)\ge\sqrt2>1$, and $\varepsilon$-padded shifts $w=(2,\varepsilon,\dots,\varepsilon)$ push $\sup_{w>0}\CW(S_w)$ all the way to $\Lws(2)=2$ in every dimension $n\ge2$.
+
+\subsection*{How the upper and lower mechanisms fit together}
+On the upper side, fix a maximiser $x$ of $F$ on $\Sigma_{p,M}$; it exists by compactness and every coordinate of $x$ is strictly positive (Proposition~\ref{prop:exist}). Since $F$ is $p$-homogeneous and the constraint is $\sum x_k^p=1$, multiplying the $k$-th Euler--Lagrange equation by $x_k$ and summing identifies the Lagrange multiplier with the maximum value itself: $\lambda=F(x)=r$. Now split each edge contribution between its two endpoints,
+\begin{equation}\label{eq:uv}
+u_k=\frac{w_kx_kx_{k+1}^{p-1}}{p\,r\,x_k^{\,p}},\qquad
+v_k=\frac{w_kx_kx_{k+1}^{p-1}}{q\,r\,x_{k+1}^{\,p}} ,
+\end{equation}
+so that $u_k$ is the share seen from the left endpoint and $v_k$ the share seen from the right. Two things then happen. First, the Euler--Lagrange equation at the index $k$, multiplied by $x_k/(r\,x_k^{\,p})$, becomes exactly a partition of unity:
+\begin{equation}\label{eq:partition}
+u_0=1,\qquad v_{M-2}=1,\qquad u_k+v_{k-1}=1\quad(1\le k\le M-2).
+\end{equation}
+Second, in the product $(pu_k)^{1/p}(qv_k)^{1/q}$ the coordinates cancel identically. Indeed
+\[
+pu_k=\frac{w_k}{r}\cdot\frac{x_{k+1}^{p-1}}{x_k^{p-1}},\qquad
+qv_k=\frac{w_k}{r}\cdot\frac{x_k}{x_{k+1}},
+\]
+so the exponent of $x_{k+1}$ is $\tfrac{p-1}{p}-\tfrac1q$ and that of $x_k$ is $\tfrac1q-\tfrac{p-1}{p}$, both zero because $\tfrac{p-1}{p}=\tfrac1q$; hence
+\begin{equation}\label{eq:exponent}
+(pu_k)^{1/p}(qv_k)^{1/q}=\frac{w_k}{r} .
+\end{equation}
+Multiplying \eqref{eq:exponent} over $k=i,\dots,j-1$ and regrouping adjacent pairs,
+\begin{equation}\label{eq:telescope}
+\prod_{k=i}^{j-1}\frac{w_k}{r}
+=(pu_i)^{1/p}\cdot\Biggl[\;\prod_{k=i}^{j-2}(qv_k)^{1/q}(pu_{k+1})^{1/p}\Biggr]\cdot(qv_{j-1})^{1/q}.
+\end{equation}
+Each internal bracket is a weighted geometric mean of the two numbers $pu_{k+1}$ and $qv_k$ with weights $1/p$ and $1/q$, so by the weighted arithmetic--geometric mean inequality \cite[Theorem 9]{HardyLittlewoodPolya1952} it is at most $\tfrac1p(pu_{k+1})+\tfrac1q(qv_k)=u_{k+1}+v_k$, which is $1$ by \eqref{eq:partition}. Every internal factor therefore collapses to $1$ with constant $1$, and only the two boundary factors survive. They are bounded by $p^{1/p}$ and $q^{1/q}$ respectively, again by \eqref{eq:partition}, since $u_i\le1$ and $v_{j-1}\le1$. The same weighted arithmetic--geometric mean inequality applied to the numbers $p$ and $q$ gives $p^{1/p}q^{1/q}\le\tfrac1p\cdot p+\tfrac1q\cdot q=2$.
+
+Two features of this argument deserve emphasis. The cancellation \eqref{eq:exponent} is exact and dimension-free: no estimate is spent on it. And the collapse of the internal factors is what makes the bound a constant rather than something growing with the window length; applying Young's inequality to each factor of \eqref{eq:telescope} separately would produce $\bigl(p^{1/p}q^{1/q}\bigr)^{j-i}$.
+
+On the lower side, the one-sided boosted weight $w^{(1)}=(p^{1/p},1,\dots,1)$ leaves spare Young capacity only at the right boundary coordinate $x_{n-1}$, keeping $\Wp(S_{w^{(1)}})\subseteq\cD$ while multiplying the first column of $f(S_{w^{(1)}})$ by $p^{1/p}$ whenever $f(0)=0$; dually, $w^{(\mathrm{last})}=(1,\dots,1,q^{1/q})$ keeps $\Wp(S_{w^{(\mathrm{last})}})\subseteq\cD$ while multiplying the last row by $q^{1/q}$. To turn that exact entry amplification into an operator-norm lower bound of order $n^{\alpha_p}$, one needs polynomials $P_d(z)=\sum_{k<d}a_kz^k$ of degree $<d=n-1$ satisfying the Beller--Newman extremal relation $\sum_{k<d}\abs{a_k}\ge(1-o(1))\sqrt d\,\sup_{\cD}\abs{P_d}$ \cite{BellerNewman1971}. Forming the shifted polynomial $f(z)=zP_d(z)$ kills the constant term without increasing $\sup_{\cD}\abs f$, and a Gaussian-tapered quadratic chirp $a_k=w(k)e^{\pi i k^2/m}$ in the spirit of Bombieri and Bourgain \cite{BombieriBourgain2009} allows both $\sup_{\cD}\abs{P_d}$ and $\sum\abs{a_k}$ to be controlled in closed form via Poisson summation on $\mathbb{Z}$.
+
+\subsection*{Related literature and attribution}
+The spatial numerical range in normed spaces originates with Bauer \cite{Bauer1962}, Lumer \cite{Lumer1961} and Bohnenblust and Karlin \cite{BohnenblustKarlin1955}; see \cite{BonsallDuncan1971,BonsallDuncan1973,GustafsonRao1997}, and Crabb \cite{Crabb1971} for the power inequality on unit numerical radius operators ($C^W(S_{(2)})=2$ at $p=2$). Von Neumann's inequality is \cite{vonNeumann1951}; the dilation-theoretic proof and the $C_{\cdot0}$ functional model used in Section~\ref{sec:vn} are those of Sz.-Nagy and Foia\c{s} \cite{SzNagyFoias2010} (see also \cite{Halmos1982}, and Okubo and Ando \cite{OkuboAndo1975} for similarity to contractions of operators with numerical radius at most~$1$). Crouzeix's conjecture is \cite{Crouzeix2004,Crouzeix2007}, the bound $1+\sqrt2$ is \cite{CrouzeixPalencia2017}, and the constant $2$ in the general Hilbert-space case has recently been reached in \cite{Jin2026,LoristSchwenninger2026}. For weighted shift matrices on Hilbert space ($p=2$), circular symmetry and disc geometry of the numerical range are studied by Tsai and Wu \cite{TsaiWu2011}, and the $2$-spectral set bound $\CW(S_w)\le2$ via diagonal similarity to a contraction was proved by Choi \cite[Lemma~2 and Theorem~4]{Choi2013} and simplified by Crouzeix and Greenbaum \cite[Lemma~1 and Theorem~2]{CrouzeixGreenbaum2025} (Theorem~\ref{thm:C} recovers Choi's bound $2$ at $p=2$ and sharpens the constant strictly below $2$ for every $p\ne2$ up to the factor $n^{\alpha_p}$). Related Banach-algebra spectral constants for algebraic numerical ranges are established by Blazhko, Homza, Schwenninger, de Vries and Wojtylak \cite{BlazhkoEtAl2024} (whose Theorem~4.3 supplies the lower bound in \eqref{eq:mt}) and by Kania \cite{Kania2026}; Drury \cite{Drury2008} treats the symbolic calculus of operators of unit numerical radius. Spatial numerical ranges on $\ell_p$, the unweighted-shift upper bound in \eqref{eq:mt} and the general $\ell_p^n$ growth question are due to M\"uller and Tomilov \cite{MullerTomilov2026}; we build on their geometric description of the $2\times2$ case through the foundational module carried from \cite{SerikovLpSpatial2026}, as detailed in Section~\ref{sec:scope}. The polynomial coefficient problem underlying Section~\ref{sec:interval} goes back to Beller and Newman \cite{BellerNewman1971} and Bombieri and Bourgain \cite{BombieriBourgain2009}. Riesz--Thorin interpolation in textbook form is \cite{Riesz1926}, \cite[\S1.3]{Grafakos2014}; Schwarz's lemma in the Schwarz--Pick form used in Section~\ref{sec:two} is \cite{Pick1916}, \cite[\S I.1]{Garnett2007}.
+
+The principal contributions of the present paper are: (i) the Euler--Lagrange partition of unity \eqref{eq:partition} and coordinate cancellation \eqref{eq:exponent}, yielding the sharp window sub-product constant $p^{1/p}q^{1/q}\le2$ with strict inequality for $p\ne2$, Theorem~\ref{thm:A}; (ii) exact attainment of $p^{1/p}q^{1/q}$ at every window length $M\ge2$, Theorem~\ref{thm:B}; (iii) the boosted Young inclusions $\Wp(S_w)\subseteq\cD$ for $(p^{1/p},1,\dots,1)$ and $(1,\dots,1,q^{1/q})$ across all $1<p<\infty$; (iv) Theorem~\ref{thm:C}, replacing $e$ by $p^{1/p}q^{1/q}\le2$ across all positive weighted shifts on $\ell_p^n$ via an elementary dilation-free proof of von Neumann's inequality for contractive weighted shifts; (v) Theorem~\ref{thm:D}, establishing the two-sided asymptotic interval $[m^{1/m},\,p^{1/p}q^{1/q}]$ for $\Lws(p)$, the exact Hilbert-space evaluation $\Lws(2)=2$, and strict asymptotic non-extremality of the unweighted shift $S_n$; (vi) the $2\times2$ affine sharpness and general-polynomial Blaschke strict excess across all $p\ne2$ in Section~\ref{sec:two}; and (vii) the complete Lean~4 formalisation.
+
+\subsection*{Formal verification}
+All theorems, propositions, lemmas and corollaries of Sections~\ref{sec:prelim}--\ref{sec:interval}, apart from the items explicitly labelled \emph{(not formalized)} (Remark~\ref{rem:unique}, Remark~\ref{rem:holomorphic}, Proposition~\ref{prop:counter}, and the ``only if'' equality clause of Lemma~\ref{lem:young}), are machine-checked in Lean~4 \cite{Lean4} over Mathlib \cite{mathlib2020}. The library comprises six proof modules and $591$ public declarations, every one verified by \texttt{AxiomAudit.lean} to depend solely on subsets of the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with zero \texttt{sorry}, zero custom axioms and zero \texttt{native\_decide}. Appendix~\ref{app:lean} places all $591$ declarations in exact one-to-one correspondence with the results of the text.
+
+\subsection*{Notation}
+Throughout $1<p<\infty$ and $q=p/(p-1)$, and $\alpha_p$ is \eqref{eq:alpha}. We write $m=\min(p,q)$ for the boost exponent, $\cD$ for the closed unit disc of $\CC$, and $e_0,\dots,e_{n-1}$ for the standard basis of $\CC^n$. Real powers $a^t$ of $a>0$ are always the real-analytic ones. A \emph{window of length $M$} carries $M-1$ weights $w_0,\dots,w_{M-2}$, so a window of length $M$ corresponds to the shift on $\ell_p^M$. Empty products equal $1$. For a matrix $B$ we write $\norm{B}_{p\to p}$ for its $\ell_p^n\to\ell_p^n$ operator norm and $\norm{B}_{2\to2}$ for the Euclidean one. For a polynomial $f=\sum_{k<d}c_kz^k$ and a matrix $B$, $f(B)=\sum_{k<d}c_kB^k$, with $B^0=I$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{definition}[Pairing and spatial numerical range]\label{def:pairing}
+For a finite index set $\iota$, a matrix $T$ over $\iota$ and $x\in\CC^\iota$ put
+\[
+\ip{Tx}{J_px}=\sum_{j\in\iota}(Tx)_j\,\overline{x_j}\,\abs{x_j}^{p-2},
+\]
+with the convention that the $j$-th summand vanishes when $x_j=0$, and let $\Wp(T)$ be as in \eqref{eq:Wp}. The pairing satisfies $\ip{T(cx)}{J_p(cx)}=\abs c^{p}\ip{Tx}{J_px}$ for every $c\in\CC$ (since $(cx)_j\,\overline{cx_j}\,\abs{cx_j}^{p-2}=\abs c^{p}\,x_j\,\overline{x_j}\,\abs{x_j}^{p-2}$); in particular, $\ip{T(cx)}{J_p(cx)}=\ip{Tx}{J_px}$ whenever $\abs c=1$, and $\Wp(U^*TU)=\Wp(T)$ for every unimodular diagonal matrix $U$.
+\end{definition}
+
+\begin{definition}[Finite $\ell_p$ norm and operator bound]\label{def:opnorm}
+For a finite index set $\iota$ and $x\in\CC^\iota$ put $\norm{x}_p=\bigl(\sum_j\abs{x_j}^p\bigr)^{1/p}$; this is a norm for $p\ge1$ by Minkowski's inequality, and $\norm{cx}_p=\abs c\,\norm x_p$. For a matrix $B$ over $\iota$ and $c\ge0$ we write $\norm{B}_{p\to p}\le c$ for the statement that $\norm{Bx}_p\le c\norm{x}_p$ for every $x$. This relation is monotone in $c$, submultiplicative under matrix products, subadditive under sums, and satisfies $\norm{cB}_{p\to p}\le\abs c\,\norm B_{p\to p}$; the identity has bound $1$, and a diagonal matrix has bound the largest modulus of its entries.
+\end{definition}
+
+\begin{definition}[Truncated weighted shift]\label{def:shift}
+For a real sequence $w$ and $n\in\NN$ let $S_w$ be the $n\times n$ matrix with entries $(S_w)_{ij}=w_j$ if $j+1=i$ and $0$ otherwise. Thus $S_w$ realises \eqref{eq:shiftdef}; the first row of $S_w$ is zero, and row $j+1$ picks out $w_jx_j$. The unweighted case $w\equiv1$ is written $S_1$.
+\end{definition}
+
+Expanding the pairing for a shift gives the edge decomposition that governs the whole paper: with $x$ extended by $0$ past the index $n-1$,
+\begin{equation}\label{eq:edgesum}
+\ip{S_wx}{J_px}=\sum_{j=0}^{n-2}w_j\,x_j\,\overline{x_{j+1}}\,\abs{x_{j+1}}^{p-2},
+\qquad
+\bigl\lvert\ip{S_wx}{J_px}\bigr\rvert\le\sum_{j=0}^{n-2}\abs{w_j}\,\abs{x_j}\,\abs{x_{j+1}}^{p-1},
+\end{equation}
+the right-hand side being exactly $F$ of \eqref{eq:F} evaluated at the moduli.
+
+\begin{definition}[Window functional]\label{def:window}
+For $1<p<\infty$, $M\in\NN$ and sequences $w,x$ put $F_{p,M,w}(x)=\sum_{k<M-1}w_kx_k\,x_{k+1}^{\,p-1}$, and let $\Sigma_{p,M}$ be the set of nonnegative sequences supported in $[0,M)$ with $\sum_{k<M}x_k^{\,p}=1$. We abbreviate $F=F_{p,M,w}$. The set $\Sigma_{p,M}$ is compact and $F$ is continuous on it, since $p-1>0$.
+\end{definition}
+
+The identification of the numerical radius with the maximum of $F$ follows from \eqref{eq:edgesum}: the inequality holds for every complex $x$, and it is an equality for nonnegative real $x$, because then $J_p(x)_j=x_j^{\,p-1}$.
+
+\begin{proposition}[The numerical radius is the nonnegative maximum]\label{prop:radius}
+Let $1<p<\infty$, let $w_j\ge0$ for all $j$, and let $y\in\Sigma_{p,n}$ be a maximiser of $F$ on $\Sigma_{p,n}$. Then $F(y)$ is the greatest element of $\{\abs z:z\in\Wp(S_w)\}$.
+\end{proposition}
+
+\begin{proof}
+The value $F(y)$ is attained: the complex vector $x$ with $x_j=y_j$ lies on the $\ell_p$ unit sphere and $\ip{S_wx}{J_px}=F(y)\ge0$. Conversely for any unit vector $x$ the bound \eqref{eq:edgesum} gives $\abs{\ip{S_wx}{J_px}}\le F(\abs{x_0},\abs{x_1},\dots)$, and the vector of moduli lies in $\Sigma_{p,n}$, so this is at most $F(y)$.
+\end{proof}
+
+We write $\Kp=p^{1/p}q^{1/q}$ throughout. Note $\Kp\ge1$, because $p>1$ and $q>1$ force $p^{1/p}\ge1$ and $q^{1/q}\ge1$.
+
+\section{Young's unit-disc inclusion and the boosted shift}\label{sec:young}
+
+The elementary fact behind every inclusion in this paper is the following form of Young's inequality, applied edge by edge to \eqref{eq:edgesum}. We state it with the two factors made explicit, since it is exactly this bookkeeping that makes the boosted weights work.
+
+\begin{lemma}[Young, edge by edge]\label{lem:young}
+Let $1<p<\infty$, let $a,b\ge0$ and let $s,t\ge0$. Then
+\[
+(as)\bigl(b\,t^{p-1}\bigr)\ \le\ \frac{(as)^p}{p}+\frac{\bigl(bt^{p-1}\bigr)^q}{q}
+=\frac{a^p}{p}\,s^p+\frac{b^q}{q}\,t^p ,
+\]
+using $(t^{p-1})^q=t^{p}$, with equality if and only if $a^ps^p=b^qt^p$ \emph{(the ``only if'' direction of the equality clause is stated for exposition; the formalisation proves the inequality and checks equality directly at the extremal points)}.
+\end{lemma}
+
+Applying Lemma~\ref{lem:young} to the edge $j$ of \eqref{eq:edgesum} with $a_jb_j=w_j$ and summing, the coefficient of $\abs{x_j}^p$ in the resulting bound is
+\begin{equation}\label{eq:coeffcount}
+\frac{b_{j-1}^q}{q}+\frac{a_j^p}{p}\qquad(1\le j\le n-2),
+\end{equation}
+with the first term absent at $j=0$ and the second absent at $j=n-1$. Choosing all $a_j=b_j=1$, every interior coefficient is $1/q+1/p=1$, the coefficient of $\abs{x_0}^p$ is $1/p$ and that of $\abs{x_{n-1}}^p$ is $1/q$; this already gives $\Wp(S_1)\subseteq\cD$. The point of the boosted weights is that one coefficient has room to spare.
+
+\begin{theorem}[Boosted Young inclusions]\label{thm:inclusion}
+Let $1<p<\infty$ and $n\in\NN$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item For $w^{(1)}=(p^{1/p},1,1,\dots)$ one has $\bigl\lvert\ip{S_{w^{(1)}}x}{J_px}\bigr\rvert\le1$ for every $x$ with $\norm{x}_p=1$, hence $\Wp(S_{w^{(1)}})\subseteq\cD$.
+\item For $w^{(\mathrm{last})}=(1,\dots,1,q^{1/q})$, the boost sitting on the weight $w_{n-2}$, one has the same conclusion: $\Wp(S_{w^{(\mathrm{last})}})\subseteq\cD$.
+\end{enumerate}
+Both hold for \emph{every} $1<p<\infty$, with no restriction to $p<2$ or $p>2$.
+\end{theorem}
+
+\begin{proof}
+(i) Take $a_0=p^{1/p}$, $a_j=1$ for $j\ge1$ and $b_j=1$ for all $j$, so $a_jb_j=w^{(1)}_j$. By \eqref{eq:coeffcount} the coefficient of $\abs{x_0}^p$ is $a_0^p/p=p/p=1$, that of $\abs{x_j}^p$ for $1\le j\le n-2$ is $1/q+1/p=1$, and that of $\abs{x_{n-1}}^p$ is $1/q\le1$. Hence
+\[
+\bigl\lvert\ip{S_{w^{(1)}}x}{J_px}\bigr\rvert\le\abs{x_0}^p+\sum_{j=1}^{n-2}\abs{x_j}^p+\frac1q\abs{x_{n-1}}^p\le\sum_{j=0}^{n-1}\abs{x_j}^p=1 .
+\]
+(ii) Take $a_j=1$ for all $j$, $b_{n-2}=q^{1/q}$ and $b_j=1$ otherwise. Then the coefficient of $\abs{x_0}^p$ is $1/p\le1$, that of $\abs{x_j}^p$ for $1\le j\le n-2$ is $1$, and that of $\abs{x_{n-1}}^p$ is $b_{n-2}^q/q=q/q=1$. Summing gives the same bound.
+\end{proof}
+
+The two counts of Theorem~\ref{thm:inclusion} are not related by a one-line duality in the formalisation and are carried out separately there.
+
+\begin{proposition}[Exact entry amplification]\label{prop:amplify}
+Let $w^{(1)}=(p^{1/p},1,1,\dots)$ and $n\ge1$. Then $S_{w^{(1)}}^{\,k}e_0=p^{1/p}\,e_k$ for every $k\ge1$ (and $=0$ when $k\ge n$). Consequently, for every polynomial $f=\sum_{k=1}^{d}c_kz^{k}$ with zero constant term,
+\[
+f\bigl(S_{w^{(1)}}\bigr)e_0=p^{1/p}\,f(S_1)e_0 .
+\]
+\end{proposition}
+
+\begin{proof}
+$S_{w^{(1)}}e_0=p^{1/p}e_1$ by definition, and $S_{w^{(1)}}e_j=e_{j+1}$ for $1\le j\le n-2$, so the claim follows by induction on $k$. The polynomial form is linearity.
+\end{proof}
+
+\begin{proposition}[The boost factor]\label{prop:boostfactor}
+Let $1<p<\infty$ and $m=\min(p,q)$. Then $1<m\le2$, $1<m^{1/m}$, and $m^{1/m}\le\Kp$. At $p=2$ one has $m=2$ and $m^{1/m}=\sqrt2$.
+\end{proposition}
+
+\begin{proof}
+From $q=p/(p-1)>1$ we get $m>1$. If $p\le q$ then $m=p$ and $p\le p/(p-1)$ forces $p\le2$; otherwise $m=q\le p$ forces $q\le2$ symmetrically. For $m>1$ the function $t\mapsto t^{1/m}$ is strictly increasing, so $m^{1/m}>1^{1/m}=1$. Finally $m^{1/m}$ is one of the two factors of $\Kp=p^{1/p}q^{1/q}$ and the other factor is $\ge1$.
+\end{proof}
+
+\begin{remark}[A restriction that is not needed]\label{rem:pne2}
+The strictness $m^{1/m}>1$ is sometimes stated only for $p\ne2$. The restriction is unnecessary. Since $m=\min(p,q)\in(1,2]$ for every $p>1$, and $m^{1/m}>1$ for every $m>1$, the strict inequality holds at $p=2$ as well, where the value is $\sqrt2$. What degenerates at $p=2$ is not the boost factor but the exponent: $\alpha_2=0$, so a bound of the shape $n^{\alpha_p}$ carries no growth there. Proposition~\ref{prop:boostfactor} is therefore proved for all $1<p<\infty$ with no side condition.
+\end{remark}
+
+\section{The Euler--Lagrange window sub-product inequality}\label{sec:el}
+
+Throughout this section $1<p<\infty$, $M\ge2$, and $w_0,\dots,w_{M-2}>0$.
+
+\subsection{Existence and interiority of the maximiser}
+
+\begin{proposition}\label{prop:exist}
+$F$ attains its maximum on $\Sigma_{p,M}$; the maximum value is strictly positive; and every coordinate of every maximiser is strictly positive.
+\end{proposition}
+
+\begin{proof}
+$\Sigma_{p,M}$ is a closed and bounded subset of a finite-dimensional space, hence compact, and nonempty (it contains the uniform point $x_k=M^{-1/p}$); $F$ is continuous because $p-1>0$. So the maximum is attained. At the uniform point $F=M^{-1}\sum_{k<M-1}w_k>0$, so $r=\max F>0$.
+
+For positivity, suppose $x$ is a maximiser and some coordinate vanishes. We first show that $x_a=0$ forces $x_{a+1}=0$ and conversely, for every $a$ with $a+1<M$. Suppose $x_a=0<x_{a+1}$. For small $\delta>0$ move $\ell_p$-mass $\delta^p$ from the coordinate $a+1$ into the coordinate $a$, i.e. replace $(x_a,x_{a+1})$ by $\bigl(\delta,(x_{a+1}^{\,p}-\delta^p)^{1/p}\bigr)$; the result still lies on $\Sigma_{p,M}$. The term $w_ax_ax_{a+1}^{\,p-1}$ changes from $0$ to $\delta\bigl(x_{a+1}^{\,p}-\delta^p\bigr)^{(p-1)/p}$, a gain of order $\delta$, whereas every other term changes by $O(\delta^p)$ at worst, and $p>1$. For $\delta$ small the value strictly increases, contradicting maximality. The reverse implication is symmetric, perturbing in the coordinate $a+1$: there the gain is of order $\delta^{p-1}$, again beating the $O(\delta^p)$ loss. By induction along the window, if one coordinate vanishes then all do; but then $\sum x_k^{\,p}=0\ne1$.
+\end{proof}
+
+\subsection{Stationarity with multiplier equal to the maximum}
+
+Write
+\begin{equation}\label{eq:grad}
+(\nabla F)_k=w_k\,x_{k+1}^{\,p-1}+(p-1)\,w_{k-1}\,x_{k-1}\,x_k^{\,p-2}
+\end{equation}
+for $0\le k\le M-1$, the second summand being absent at $k=0$ and the first at $k=M-1$.
+
+\begin{definition}[Stationary datum]\label{def:stationary}
+A quadruple $(p,M,w,x)$ together with $r>0$ is \emph{stationary} if $1<p$, $M\ge2$, $w_k>0$ for $k+1<M$, $x_k>0$ for $k<M$, and
+\begin{equation}\label{eq:EL}
+(\nabla F)_k=p\,r\,x_k^{\,p-1}\qquad(0\le k\le M-1).
+\end{equation}
+Written out, and using $(p-1)/p=1/q$ from \eqref{eq:conj}, the system \eqref{eq:EL} reads
+\begin{align*}
+\frac1p\,w_0\,x_1^{\,p-1}&=r\,x_0^{\,p-1} &&(k=0),\\
+\frac1p\,w_k\,x_{k+1}^{\,p-1}+\frac1q\,w_{k-1}\,x_{k-1}\,x_k^{\,p-2}&=r\,x_k^{\,p-1} &&(1\le k\le M-2),\\
+\frac1q\,w_{M-2}\,x_{M-2}\,x_{M-1}^{\,p-2}&=r\,x_{M-1}^{\,p-1} &&(k=M-1).
+\end{align*}
+\end{definition}
+
+\begin{proposition}[The multiplier is the maximum]\label{prop:stationary}
+Let $x$ be a maximiser of $F$ on $\Sigma_{p,M}$. Then $(p,M,w,x)$ is stationary with $r=F(x)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:exist} all coordinates are positive, so for each pair of indices $k\ne l$ the one-parameter family that transfers $\ell_p$-mass between the coordinates $k$ and $l$ is differentiable at the base point and stays in $\Sigma_{p,M}$. Maximality makes $0$ a local maximum of each such family, and the vanishing of its derivative is exactly the proportionality $(\nabla F)_k\,x_k^{\,1-p}=(\nabla F)_l\,x_l^{\,1-p}$. Hence there is $\mu$ with $(\nabla F)_k=\mu\,x_k^{\,p-1}$ for all $k<M$.
+
+To identify $\mu$, multiply the $k$-th equation by $x_k$ and sum over $k<M$. On the left, each product $w_kx_kx_{k+1}^{p-1}$ is counted once by the first summand of \eqref{eq:grad} at index $k$ and $(p-1)$ times by the second summand at index $k+1$, so the total is $p\,F(x)$; this is Euler's identity for the $p$-homogeneous function $F$. On the right the sum is $\mu\sum_k x_k^{\,p}=\mu$. Hence $\mu=p\,F(x)$, and \eqref{eq:EL} holds with $r=F(x)>0$.
+\end{proof}
+
+\subsection{The partition of unity and the exponent identity}
+
+\begin{lemma}[Partition of unity]\label{lem:partition}
+Let $(p,M,w,x,r)$ be stationary and let $u_k,v_k$ be as in \eqref{eq:uv} for $k+1<M$. Then $u_k>0$, $v_k>0$, and
+\[
+u_0=1,\qquad v_{M-2}=1,\qquad u_k+v_{k-1}=1\quad(1\le k\le M-2).
+\]
+In particular $u_k\le1$ and $v_k\le1$ for all $k$ with $k+1<M$.
+\end{lemma}
+
+\begin{proof}
+Positivity is clear from $w_k,x_k,x_{k+1},r>0$. Multiply the first equation of Definition~\ref{def:stationary} by $x_0/(r\,x_0^{\,p})$: the left-hand side becomes $w_0x_0x_1^{p-1}/(p\,r\,x_0^{\,p})=u_0$ and the right-hand side becomes $r\,x_0^{\,p-1}x_0/(r\,x_0^{\,p})=1$. Multiplying the last equation by $x_{M-1}/(r\,x_{M-1}^{\,p})$ turns the left-hand side into $w_{M-2}x_{M-2}x_{M-1}^{\,p-1}/(q\,r\,x_{M-1}^{\,p})=v_{M-2}$ and again the right-hand side into $1$. Multiplying the middle equation at index $k$ by $x_k/(r\,x_k^{\,p})$ gives $u_k+v_{k-1}=1$.
+
+For the bounds: $u_0=1$, and for $k\ge1$, $u_k=1-v_{k-1}<1$. Dually $v_{M-2}=1$, and for $k\le M-3$, $v_k=1-u_{k+1}<1$.
+\end{proof}
+
+\begin{lemma}[The exponent identity]\label{lem:exponent}
+Let $(p,M,w,x,r)$ be stationary and $k+1<M$. Then
+\[
+(p\,u_k)^{1/p}\,(q\,v_k)^{1/q}=\frac{w_k}{r}.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:uv},
+\[
+p\,u_k=\frac{w_k\,x_k\,x_{k+1}^{\,p-1}}{r\,x_k^{\,p}}=\frac{w_k}{r}\cdot x_k^{\,1-p}\,x_{k+1}^{\,p-1},
+\qquad
+q\,v_k=\frac{w_k\,x_k\,x_{k+1}^{\,p-1}}{r\,x_{k+1}^{\,p}}=\frac{w_k}{r}\cdot x_k\,x_{k+1}^{\,-1}.
+\]
+Both are positive, so the real powers are defined and multiply as expected:
+\[
+(p\,u_k)^{1/p}(q\,v_k)^{1/q}
+=\Bigl(\frac{w_k}{r}\Bigr)^{\frac1p+\frac1q}\,
+x_k^{\,\frac{1-p}{p}+\frac1q}\;x_{k+1}^{\,\frac{p-1}{p}-\frac1q}
+=\frac{w_k}{r},
+\]
+because $\tfrac1p+\tfrac1q=1$ and $\tfrac{p-1}{p}=\tfrac1q$, so both coordinate exponents vanish identically.
+\end{proof}
+
+\subsection{Telescoping}
+
+\begin{theorem}[Theorem~\ref{thm:A}, formal version]\label{thm:subproduct}
+Let $(p,M,w,x,r)$ be stationary and let $0\le i<j\le M-1$. Then
+\[
+\prod_{k=i}^{j-1}\frac{w_k}{r}\ \le\ (p\,u_i)^{1/p}\,(q\,v_{j-1})^{1/q}\ \le\ p^{1/p}q^{1/q}\ \le\ 2 ,
+\]
+and $p^{1/p}q^{1/q}=2$ exactly at $p=2$.
+\end{theorem}
+
+\begin{proof}
+All indices $k$ occurring below satisfy $k+1<M$, because $j\le M-1$. Substituting Lemma~\ref{lem:exponent} into the product and regrouping as in \eqref{eq:telescope},
+\[
+\prod_{k=i}^{j-1}\frac{w_k}{r}
+=(p\,u_i)^{1/p}\cdot\prod_{k=i}^{j-2}\Bigl[(p\,u_{k+1})^{1/p}(q\,v_k)^{1/q}\Bigr]\cdot(q\,v_{j-1})^{1/q}.
+\]
+Each bracket is estimated by the weighted arithmetic--geometric mean inequality with weights $1/p$ and $1/q$, which sum to $1$:
+\[
+(p\,u_{k+1})^{1/p}(q\,v_k)^{1/q}\ \le\ \frac1p\,(p\,u_{k+1})+\frac1q\,(q\,v_k)=u_{k+1}+v_k=1
+\]
+by Lemma~\ref{lem:partition}, the index $k+1$ lying in $[1,M-2]$. This gives the first inequality. The second follows from $u_i\le1$ and $v_{j-1}\le1$, again by Lemma~\ref{lem:partition}, together with the monotonicity of $t\mapsto t^{1/p}$ and $t\mapsto t^{1/q}$ on $[0,\infty)$. For the third, apply the same weighted arithmetic--geometric mean inequality to the two numbers $p$ and $q$:
+\[
+p^{1/p}q^{1/q}\le\frac1p\cdot p+\frac1q\cdot q=2 .
+\]
+Equality in the weighted arithmetic--geometric mean inequality with strictly positive weights holds exactly when the two numbers agree, i.e. $p=q$, i.e. $p=2$; at $p=2$ the value is $2^{1/2}\cdot2^{1/2}=2$.
+\end{proof}
+
+Combining Propositions~\ref{prop:exist} and~\ref{prop:stationary} with Theorem~\ref{thm:subproduct} proves Theorem~\ref{thm:A}.
+
+\section{Sharpness of the constant at every window length}\label{sec:sharp}
+
+Theorem~\ref{thm:A} would be of limited interest if the constant $p^{1/p}q^{1/q}$ were attained only in degenerate situations. It is attained at every window length, by one explicit window, and the whole verification is Young's inequality run twice: once as an inequality to bound the radius, and once as an identity at the extremal point.
+
+\begin{definition}[The two-sidedly boosted window]\label{def:boosted}
+For $M\ge3$ let
+\[
+w^\flat_k=\bigl(\mathbf 1[k=0]\,p+\mathbf 1[k\ne0]\bigr)^{1/p}\cdot\bigl(\mathbf 1[k=M-2]\,q+\mathbf 1[k\ne M-2]\bigr)^{1/q},
+\]
+that is $w^\flat_0=p^{1/p}$, $w^\flat_k=1$ for $1\le k\le M-3$ and $w^\flat_{M-2}=q^{1/q}$. Let
+\[
+y_0=\Bigl(\tfrac{1/p}{M-1}\Bigr)^{1/p},\qquad
+y_k=\Bigl(\tfrac{1}{M-1}\Bigr)^{1/p}\ (1\le k\le M-2),\qquad
+y_{M-1}=\Bigl(\tfrac{1/q}{M-1}\Bigr)^{1/p}.
+\]
+\end{definition}
+
+\begin{lemma}[The extremal point lies on the sphere]\label{lem:boostmem}
+$y\in\Sigma_{p,M}$.
+\end{lemma}
+
+\begin{proof}
+$\sum_{k<M}y_k^{\,p}=\dfrac{1/p+(M-2)+1/q}{M-1}=\dfrac{1+(M-2)}{M-1}=1$.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:B} for $M\ge3$]\label{thm:sharpM}
+Let $1<p<\infty$ and $M\ge3$. Then $F_{p,M,w^\flat}(x)\le1$ for every $x\in\Sigma_{p,M}$, with equality at $x=y$; hence $r=\max_{\Sigma_{p,M}}F_{p,M,w^\flat}=1$, the datum $(p,M,w^\flat,y,1)$ is stationary, and
+\[
+\prod_{k=0}^{M-2}\frac{w^\flat_k}{r}=p^{1/p}\,q^{1/q}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The bound.} Write the $k$-th edge term as $(a_kx_k)\bigl(b_kx_{k+1}^{\,p-1}\bigr)$ with
+\[
+a_0=p^{1/p},\quad a_k=1\ (k\ge1);\qquad b_{M-2}=q^{1/q},\quad b_k=1\ (k<M-2),
+\]
+so that $a_kb_k=w^\flat_k$. By Lemma~\ref{lem:young} and the coefficient count \eqref{eq:coeffcount}, the coefficient of $x_0^{\,p}$ is $a_0^{\,p}/p=p/p=1$; of $x_j^{\,p}$ for $1\le j\le M-2$ it is $b_{j-1}^{\,q}/q+a_j^{\,p}/p=1/q+1/p=1$ (here $j-1<M-2$ and $j\ge1$, so both $b_{j-1}$ and $a_j$ equal $1$); and of $x_{M-1}^{\,p}$ it is $b_{M-2}^{\,q}/q=q/q=1$. Hence $F_{p,M,w^\flat}(x)\le\sum_{j<M}x_j^{\,p}=1$.
+
+\emph{Equality at $y$.} By Lemma~\ref{lem:young} the $k$-th edge is an equality exactly when $a_k^{\,p}y_k^{\,p}=b_k^{\,q}y_{k+1}^{\,p}$. At $k=0$ the left-hand side is $p\cdot\frac{1/p}{M-1}=\frac1{M-1}$ and the right-hand side is $1\cdot\frac1{M-1}$ (note $0\ne M-2$ since $M\ge3$). For $1\le k\le M-3$ both sides equal $\frac1{M-1}$. At $k=M-2$ the left-hand side is $1\cdot\frac1{M-1}$ and the right-hand side is $q\cdot\frac{1/q}{M-1}=\frac1{M-1}$. So Young is an equality on every edge, and the summed bound is in fact an identity: each edge contributes exactly $\frac1{M-1}$, and there are $M-1$ edges, so $F_{p,M,w^\flat}(y)=1$. Together with Lemma~\ref{lem:boostmem} this makes $y$ a maximiser and $r=1$; Proposition~\ref{prop:stationary} then supplies the stationary datum with multiplier $1$.
+
+\emph{The product.} $\prod_{k<M-1}w^\flat_k=p^{1/p}\cdot1\cdots1\cdot q^{1/q}=p^{1/p}q^{1/q}$, and $r=1$.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:B} for $M=2$]\label{thm:sharp2}
+Let $1<p<\infty$ and let $w_0=p^{1/p}q^{1/q}$. Put $x_0=(1/p)^{1/p}$, $x_1=(1/q)^{1/p}$. Then $x\in\Sigma_{p,2}$, $F_{p,2,w}(x)=1$ is the maximum, and $w_0/r=p^{1/p}q^{1/q}$.
+\end{theorem}
+
+\begin{proof}
+$x_0^{\,p}+x_1^{\,p}=1/p+1/q=1$. The single edge term is $w_0x_0x_1^{\,p-1}=\bigl(p^{1/p}x_0\bigr)\bigl(q^{1/q}x_1^{\,p-1}\bigr)$, and Lemma~\ref{lem:young} bounds it by $\frac{p}{p}x_0^{\,p}+\frac qq x_1^{\,p}=x_0^{\,p}+x_1^{\,p}=1$, so $r\le1$ on $\Sigma_{p,2}$. At the given $x$ the equality condition $p\,x_0^{\,p}=q\,x_1^{\,p}$ reads $p\cdot\frac1p=q\cdot\frac1q$, which holds. Hence $F(x)=1=r$ and $w_0/r=p^{1/p}q^{1/q}$.
+\end{proof}
+
+\begin{remark}[Every weight is extremal at $M=2$]\label{rem:M2all}
+At $M=2$ the quantity $r$ is $w_0\max\{x_0x_1^{\,p-1}:x_0^{\,p}+x_1^{\,p}=1,\ x\ge0\}$, and the maximum of $x_0x_1^{\,p-1}$ is $(1/p)^{1/p}(1/q)^{1/q}$ attained at $x_0^{\,p}=1/p$, $x_1^{\,p}=1/q$. Therefore $w_0/r=\bigl((1/p)^{1/p}(1/q)^{1/q}\bigr)^{-1}=p^{1/p}q^{1/q}$ for \emph{every} $w_0>0$: the bound of Theorem~\ref{thm:A} is met with equality by the single weight whatever its size. There is no interior index at $M=2$, so there is no internal factor to collapse and the two boundary factors are the whole product.
+\end{remark}
+
+\begin{remark}[The extremal ratio at $M=3$]\label{rem:M3}
+At $M=3$ the boosted window is the pair $\bigl(p^{1/p},q^{1/q}\bigr)$, so the extremal weight ratio has the closed form
+\[
+\frac{w^\flat_1}{w^\flat_0}=\frac{q^{1/q}}{p^{1/p}} .
+\]
+At $p=2$ this ratio is $1$ and the window is $(\sqrt2,\sqrt2)$, a positive multiple of the unweighted window $(1,1)$; this is the unique exponent at which the unweighted window of length $3$ is extremal.
+\end{remark}
+
+\begin{remark}[Uniqueness of the extremal window; \emph{not formalized}]\label{rem:unique}
+Equality throughout the chain of Theorem~\ref{thm:subproduct} over the whole window $i=0$, $j=M-1$ forces equality in every weighted arithmetic--geometric mean step, hence $p\,u_k=q\,v_{k-1}$ at every interior index $k$; with $u_k+v_{k-1}=1$ and $\tfrac1p+\tfrac1q=1$ this gives $u_k=1/p$ and $v_{k-1}=1/q$ there, while $u_0=1$ and $v_{M-2}=1$ are forced by Lemma~\ref{lem:partition}. Substituting into Lemma~\ref{lem:exponent} returns $w_0=r\,p^{1/p}$, $w_k=r$ on the interior edges and $w_{M-2}=r\,q^{1/q}$. So the extremal window is the two-sidedly boosted one, and it is unique up to the positive common factor $r$, under which the sub-product ratio is invariant. We state this as a remark only: the derivation uses the equality case of the weighted arithmetic--geometric mean inequality, which the formal proofs deliberately avoid, and it is therefore \emph{not formalized}. It is confirmed numerically in Section~\ref{sec:stand}, where the multipliers at the closed-form maximiser match the pattern $u_k=1/p$, $v_{k-1}=1/q$ to $7.8\cdot10^{-16}$ and where zero-mean perturbations of the log-weights transverse to the scaling direction lower the ratio strictly and quadratically in the offset.
+\end{remark}
+
+\section{Von Neumann's inequality for truncated weighted shifts}\label{sec:vn}
+
+Mathlib has no von Neumann inequality, so the bound needed in Section~\ref{sec:assembly} is built here from scratch. No dilation theory is used, and nothing from the rest of the paper beyond Definition~\ref{def:shift} enters. The target is: for a truncated weighted shift $S_w$ on $\CC^n$ with $\abs{w_j}\le1$, a polynomial $f=\sum_{k<d}c_kz^k$ and $r\ge0$,
+\begin{equation}\label{eq:vntarget}
+\norm{f(r\,S_w)}_{2\to2}\ \le\ \sup_{\abs z\le r}\abs{f(z)} .
+\end{equation}
+
+\subsection{Part A: the unweighted shift by discrete Parseval}
+
+\begin{lemma}[Discrete Parseval]\label{lem:parseval}
+Let $N\ge1$, let $\omega=e^{2\pi i/N}$ and let $a_0,\dots,a_{N-1}\in\CC$ with $A(z)=\sum_{t<N}a_tz^t$. Then
+\[
+\sum_{m<N}\abs{A(\omega^m)}^2=N\sum_{t<N}\abs{a_t}^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Expand the left-hand side as $\sum_{m<N}\sum_{s,t<N}a_s\overline{a_t}\,\omega^{m(s-t)}$ and exchange the sums. Character orthogonality gives $\sum_{m<N}\omega^{m(s-t)}=N$ if $s=t$ and $0$ otherwise, since $\omega$ is a primitive $N$-th root of unity.
+\end{proof}
+
+\begin{lemma}[Squares control the operator norm]\label{lem:sq2}
+For a matrix $B$ over a finite index set and $M\ge0$, the implication $\sum_j\abs{(Bx)_j}^2\le M^2\sum_j\abs{x_j}^2$ for all $x$ is equivalent to $\norm{B}_{2\to2}\le M$.
+\end{lemma}
+
+\begin{theorem}[Von Neumann for the unweighted truncated shift]\label{thm:vnA}
+Let $n,d\ge0$, let $f=\sum_{k<d}c_kz^k$ and let $M\ge0$ satisfy $\abs{f(\zeta)}\le M$ for every $\zeta\in\cD$. Then $\norm{f(S_1)}_{2\to2}\le M$ on $\CC^n$.
+\end{theorem}
+
+\begin{proof}
+Fix $x\in\CC^n$ and let $X(z)=\sum_{j<n}x_jz^j$. Because $S_1$ shifts coordinates, the $i$-th coordinate of $f(S_1)x$ is the $i$-th Cauchy convolution coefficient of $f$ and $X$:
+\[
+\bigl(f(S_1)x\bigr)_i=\sum_{k<d}c_k\,x_{i-k}=P_i,\qquad
+f(z)X(z)=\sum_{t<n+d}P_tz^t ,
+\]
+where $x_l=0$ for $l<0$. Put $N=n+d$ and $\omega=e^{2\pi i/N}$. Then
+\[
+\sum_{i<n}\abs{P_i}^2\le\sum_{t<N}\abs{P_t}^2
+\overset{\text{Lem.\ \ref{lem:parseval}}}{=}\frac1N\sum_{m<N}\bigl\lvert f(\omega^m)X(\omega^m)\bigr\rvert^2
+\le\frac{M^2}{N}\sum_{m<N}\bigl\lvert X(\omega^m)\bigr\rvert^2
+\overset{\text{Lem.\ \ref{lem:parseval}}}{=}M^2\sum_{j<n}\abs{x_j}^2 ,
+\]
+using $\abs{\omega^m}=1$ and the hypothesis on $f$. Lemma~\ref{lem:sq2} finishes.
+\end{proof}
+
+Thus the matrix coordinate is the Cauchy convolution coefficient, and character orthogonality turns the coefficient sum into a mean of $\abs{f}^2\abs X^2$ over the $N$-th roots of unity. No Hilbert-space geometry beyond the Euclidean norm is used.
+
+\begin{lemma}[The block shift]\label{lem:blockshift}
+Let $\mathcal S=S_1\otimes I$ act on $\CC^n\otimes\CC^n$ by $\mathcal S(y_0,\dots,y_{n-1})=(0,y_0,\dots,y_{n-2})$ with each $y_t\in\CC^n$. Then $\mathcal S^k$ is the same block shift by $k$ places, and for every polynomial $f$ bounded by $M$ on $\cD$ one has $\norm{f(\mathcal S)}_{2\to2}\le M$.
+\end{lemma}
+
+\begin{proof}
+$\mathcal S$ is a direct sum of $n$ copies of $S_1$ after reindexing, so this is Theorem~\ref{thm:vnA} applied coordinatewise.
+\end{proof}
+
+\subsection{Part B: the weighted case by the \texorpdfstring{$C_{\cdot0}$}{C\_.0} model}
+
+Three tempting one-step reductions from contractive weighted shifts to the unweighted case fail: normalising by the partial products $\pi_i=\prod_{l<i}w_l$ turns the coordinate into a convolution but moves the weight the wrong way; the entrywise domination $\abs{(S_w^kx)_i}\le\abs{(S_1^kx)_i}$, valid for each individual $k$, does not transfer to linear combinations $\sum_kc_kS_w^k$; and the rank-one Schur multiplier with symbol $\pi_i/\pi_j$ has multiplier norm $\sup_i\pi_i\cdot\sup_j\pi_j^{-1}$, which blows up as weights approach zero. What succeeds cleanly instead is the Sz.-Nagy--Foia\c{s} $C_{\cdot0}$ functional model \cite{SzNagyFoias2010}, and for a truncated weighted shift it becomes completely explicit.
+
+\begin{theorem}[Von Neumann for a truncated weighted shift]\label{thm:vnB}
+Let $w$ satisfy $\abs{w_j}\le1$ for all $j$, let $f=\sum_{k<d}c_kz^k$ and let $\abs{f}\le M$ on $\cD$. Then $\norm{f(S_w)}_{2\to2}\le M$ on $\CC^n$.
+\end{theorem}
+
+\begin{proof}
+Set $w_{-1}=0$. A direct computation gives $(S_wS_w^{*})_{ij}=\abs{w_{i-1}}^2\delta_{ij}$: for a shift the operator $S_wS_w^{*}$ is already \emph{diagonal}. Hence the defect operator is explicit,
+\[
+D=\bigl(I-S_wS_w^{*}\bigr)^{1/2}=\diag\Bigl(1,\sqrt{1-\abs{w_0}^2},\dots,\sqrt{1-\abs{w_{n-2}}^2}\Bigr),
+\]
+and no matrix square root, no continuous functional calculus and no unitary dilation is needed. Define
+\[
+\Phi:\CC^n\to(\CC^n)^n,\qquad \Phi x=\bigl(Dx,\ DS_w^{*}x,\ \dots,\ D(S_w^{*})^{n-1}x\bigr).
+\]
+Then $\Phi$ is an isometry. Indeed $S_w$ is nilpotent of order $n$, so $(S_w^{*})^n=0$, and the sum telescopes exactly:
+\[
+\norm{\Phi x}^2=\sum_{t=0}^{n-1}\bigl\lVert D(S_w^{*})^tx\bigr\rVert^2
+=\sum_{t=0}^{n-1}\Bigl(\bigl\lVert(S_w^{*})^tx\bigr\rVert^2-\bigl\lVert(S_w^{*})^{t+1}x\bigr\rVert^2\Bigr)
+=\norm{x}^2-\bigl\lVert(S_w^{*})^nx\bigr\rVert^2=\norm{x}^2 .
+\]
+Moreover $\Phi S_w^{*}=\mathcal S^{*}\Phi$ by inspection, since both sides send $x$ to $\bigl(DS_w^{*}x,\dots,D(S_w^{*})^{n-1}x,0\bigr)$. Taking adjoints, $S_w\Phi^{*}=\Phi^{*}\mathcal S$, whence $\Phi^{*}\mathcal S^k\Phi=S_w^k\,\Phi^{*}\Phi=S_w^k$ for every $k\ge0$, the case $k=0$ being the isometry itself. Therefore $f(S_w)=\Phi^{*}f(\mathcal S)\Phi$ and
+\[
+\norm{f(S_w)}_{2\to2}\le\norm{\Phi^{*}}\,\norm{f(\mathcal S)}_{2\to2}\,\norm{\Phi}\le\norm{f(\mathcal S)}_{2\to2}\le M
+\]
+by Lemma~\ref{lem:blockshift}.
+\end{proof}
+
+The reduction to the unweighted case is therefore \emph{exact}: no constant is lost. The two ingredients that make it elementary are the diagonality of $S_wS_w^{*}$ for a shift and the nilpotency of $S_w$, which makes the telescoping finite and exact.
+
+\begin{corollary}[The scaled form]\label{cor:vnC}
+Let $0<w_j\le1$ for all $j$, let $r\ge0$, let $f=\sum_{k<d}c_kz^k$ and let $\abs{f}\le M$ on $\{\abs z\le r\}$. Then $\norm{f(r\,S_w)}_{2\to2}\le M$, which is \eqref{eq:vntarget}.
+\end{corollary}
+
+\begin{proof}
+$f(rS_w)=\sum_{k<d}\bigl(c_kr^k\bigr)S_w^k=g(S_w)$ with $g(z)=f(rz)$, and $\sup_{\cD}\abs g=\sup_{\abs z\le r}\abs f\le M$. Apply Theorem~\ref{thm:vnB}. Both $r=0$ and $r>0$ are covered uniformly, because $(a\,A)^k=a^kA^k$ already gives the right answer at $k=0$.
+\end{proof}
+
+\section{Two elementary ingredients}\label{sec:ingredients}
+
+\subsection{The \texorpdfstring{$\ell_p/\ell_2$}{l\_p/l\_2} comparison of operator norms}
+
+\begin{proposition}\label{prop:lpl2}
+Let $B$ be a matrix over an index set of cardinality $n$ and let $1<p<\infty$. Then
+\[
+\norm{B}_{p\to p}\ \le\ n^{\alpha_p}\,\norm{B}_{2\to2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Two elementary comparisons suffice. First, for $0<p\le s$ one has $\norm{x}_s\le\norm{x}_p$: with $b_j=\abs{x_j}^p$, superadditivity of $t\mapsto t^{s/p}$ for $s/p\ge1$ gives $\sum_jb_j^{s/p}\le\bigl(\sum_jb_j\bigr)^{s/p}$, and taking $(\cdot)^{1/s}$ finishes. Second, for $0<p\le s$ one has $\norm{x}_p\le n^{1/p-1/s}\norm{x}_s$, by H\"older's inequality with constant weights applied to $\sum_j1\cdot\abs{x_j}^p$ with exponents $s/p$ and $(s/p)'$.
+
+If $1<p\le2$, then
+\[
+\norm{Bx}_p\le n^{1/p-1/2}\norm{Bx}_2\le n^{1/p-1/2}\norm{B}_{2\to2}\norm{x}_2\le n^{1/p-1/2}\norm{B}_{2\to2}\norm{x}_p ,
+\]
+and $1/p-1/2=\alpha_p$. If $p\ge2$, then
+\[
+\norm{Bx}_p\le\norm{Bx}_2\le\norm{B}_{2\to2}\norm{x}_2\le n^{1/2-1/p}\norm{B}_{2\to2}\norm{x}_p ,
+\]
+and $1/2-1/p=\alpha_p$.
+\end{proof}
+
+\begin{remark}[Riesz--Thorin is neither available nor needed]\label{rem:rt}
+The natural-looking route to Proposition~\ref{prop:lpl2} is to combine the $\ell_2$ bound with the bounds $\norm{f(rS_{\widetilde w})}_{1\to1}$, $\norm{f(rS_{\widetilde w})}_{\infty\to\infty}\le\sum_{k}\abs{\hat f(k)}r^k\le\sqrt n\,\sup_{\abs z\le r}\abs f$ (Cauchy--Schwarz on the Fourier coefficients of $\theta\mapsto f(re^{i\theta})$) and to interpolate \cite{Riesz1926}, \cite[\S1.3]{Grafakos2014}. That is legitimate mathematics, but Mathlib contains no Riesz--Thorin theorem, and the interpolation is not needed: Proposition~\ref{prop:lpl2} already yields the exponent $\alpha_p$ by two one-line comparisons. The companion $\ell_1$ and $\ell_\infty$ bounds are the two ends of an interpolation that we simply do not perform.
+\end{remark}
+
+\subsection{The disc of radius \texorpdfstring{$r$}{r} inside the numerical range}
+
+\begin{theorem}\label{thm:disc}
+Let $1<p<\infty$, let $n\ge1$, let $w$ be any real sequence and let $y\in\Sigma_{p,n}$. Then
+\[
+\bigl\{z\in\CC:\abs z\le F_{p,n,w}(y)\bigr\}\ \subseteq\ \Wp(S_w).
+\]
+In particular, taking $y$ to be a maximiser, the closed disc of radius the numerical radius of $S_w$ lies in $\Wp(S_w)$.
+\end{theorem}
+
+\begin{proof}
+We combine three elementary ingredients. First, $0\in\Wp(S_w)$: take $x=e_0$, for which only the $j=0$ summand of Definition~\ref{def:pairing} survives and $(S_we_0)_0=0$. Second, $\Wp(S_w)$ is circularly symmetric: if $\norm{x}_p=1$ and $\abs c=1$, the vector $x'_i=\overline c^{\,i}x_i$ is again a unit vector and, by \eqref{eq:edgesum}, each summand of $\ip{S_wx'}{J_px'}$ equals $\overline c^{\,j}c^{\,j+1}=c$ times the corresponding summand for $x$, so $\ip{S_wx'}{J_px'}=c\,\ip{S_wx}{J_px}$.
+
+Third, in place of a topological connectedness argument, we trace an explicit continuous path on the nonnegative sphere. For $s\in[0,1]$ put
+\[
+\gamma(s)_k=\Bigl((1-s)\,\mathbf 1[k=0]+s\,y_k^{\,p}\Bigr)^{1/p},
+\]
+so that $\gamma(0)=e_0$, $\gamma(1)=y$, and $\gamma(s)\in\Sigma_{p,n}$ for every $s$, since the $p$-th powers of the coordinates are a convex combination of two probability vectors. Each coordinate of $\gamma$ is continuous in $s$, so $s\mapsto F_{p,n,w}(\gamma(s))$ is continuous; it equals $0$ at $s=0$ and $F_{p,n,w}(y)$ at $s=1$. By the intermediate value theorem every value in $[0,F_{p,n,w}(y)]$ is attained, and by Proposition~\ref{prop:radius} each such value lies in $\Wp(S_w)$. Rotating by unimodular scalars fills the disc.
+\end{proof}
+
+\subsection{The prefix-maximum diagonal similarity}
+
+\begin{proposition}\label{prop:similarity}
+Let $(p,M,w,x,r)$ be stationary and let $n\le M$. Define
+\[
+L_j=\max_{0\le i\le j}\ \prod_{l=i}^{j-1}\frac{w_l}{r}\qquad(j\ge0),
+\]
+the empty product at $i=j$ being $1$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item $1\le L_j$ for every $j$, and $L_j\le\Kp$ for $j\le M-1$;
+\item $\dfrac{w_j}{r}\,L_j\le L_{j+1}$, so that $\widetilde w_j=\dfrac{w_j}{r}\cdot\dfrac{L_j}{L_{j+1}}\in(0,1]$;
+\item $S_w=D\,\bigl(r\,S_{\widetilde w}\bigr)\,D^{-1}$ with $D=\diag(L_0,\dots,L_{n-1})$;
+\item $\norm{D}_{p\to p}\,\norm{D^{-1}}_{p\to p}=\dfrac{\max_{j<n}L_j}{\min_{j<n}L_j}\le\Kp$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The empty product $1$ occurs in the family defining $L_j$, so $L_j\ge1$; and every nonempty member is a window sub-product, bounded by $\Kp$ by Theorem~\ref{thm:subproduct}, while the empty one is bounded by $\Kp\ge1$.
+
+(ii) Let $i\le j$ attain $L_j$. Then $\frac{w_j}{r}L_j=\prod_{l=i}^{j}\frac{w_l}{r}$ is one of the members of the family defining $L_{j+1}$, hence at most $L_{j+1}$. Positivity of $\widetilde w_j$ is clear, and $\widetilde w_j\le1$ is exactly the recursion.
+
+(iii) Entrywise: with $D=\diag(L_0,\dots,L_{n-1})$, the $(i,j)$ entry of $D\,(rS_{\widetilde w})\,D^{-1}$ is $L_i\cdot r\,\widetilde w_j\cdot L_j^{-1}$ when $j+1=i$ and $0$ otherwise; at $j+1=i$ this equals $L_{j+1}\,r\,\widetilde w_j/L_j=w_j$ by the definition of $\widetilde w_j$, which is the corresponding entry of $S_w$. All other entries vanish on both sides.
+
+(iv) A diagonal matrix acts on $\ell_p$ with norm the largest modulus of its entries, so $\norm D_{p\to p}=\max_{j<n}L_j\le\Kp$ and $\norm{D^{-1}}_{p\to p}=\bigl(\min_{j<n}L_j\bigr)^{-1}\le1$ by (i).
+\end{proof}
+
+The useful feature of (iv) is that the whole condition number is carried by the upper bound in (i); the lower bound is the empty product and costs nothing.
+
+\section{The main theorem}\label{sec:assembly}
+
+\begin{theorem}[Theorem~\ref{thm:C}, formal version]\label{thm:main}
+Let $1<p<\infty$, let $n\ge2$, let $w_k>0$ for $k+1<n$, let $y\in\Sigma_{p,n}$ be a maximiser of $F_{p,n,w}$ on $\Sigma_{p,n}$, and let $f=\sum_{k<d}c_kz^k$ be a polynomial with $\abs{f}\le \mathrm{S}$ on $\Wp(S_w)$. Then
+\[
+\norm{f(S_w)}_{p\to p}\ \le\ \Kp\,n^{\alpha_p}\,\mathrm{S}
+\ \le\ 2\,n^{\alpha_p}\,\mathrm{S}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $r=F_{p,n,w}(y)$. By Propositions~\ref{prop:exist} and~\ref{prop:stationary} the datum $(p,n,w,y,r)$ is stationary and $r>0$; by Proposition~\ref{prop:radius}, $r$ is the spatial numerical radius of $S_w$.
+
+\emph{Step 1 (the disc).} By Theorem~\ref{thm:disc} the closed disc of radius $r$ lies in $\Wp(S_w)$, so $\abs f\le \mathrm{S}$ on that disc.
+
+\emph{Step 2 (von Neumann).} By Proposition~\ref{prop:similarity}(ii) the conjugated weights satisfy $0<\widetilde w_j\le1$ at every index that the $n\times n$ truncation sees, so Corollary~\ref{cor:vnC} with radius $r$ gives
+\[
+\bigl\lVert f\bigl(r\,S_{\widetilde w}\bigr)\bigr\rVert_{2\to2}\ \le\ \mathrm{S}.
+\]
+
+\emph{Step 3 (the exponent).} By Proposition~\ref{prop:lpl2},
+$\bigl\lVert f(rS_{\widetilde w})\bigr\rVert_{p\to p}\le n^{\alpha_p}\,\mathrm{S}$.
+
+\emph{Step 4 (conjugating back).} Polynomial evaluation commutes with conjugation: if $PQ=QP=I$ then $f(PMQ)=P\,f(M)\,Q$, because $(PMQ)^k=PM^kQ$ for every $k\ge0$. So by Proposition~\ref{prop:similarity}(iii),
+\[
+f(S_w)=D\,f\bigl(r\,S_{\widetilde w}\bigr)\,D^{-1},
+\qquad
+\norm{f(S_w)}_{p\to p}\le\norm{D}_{p\to p}\,\bigl\lVert f(rS_{\widetilde w})\bigr\rVert_{p\to p}\,\norm{D^{-1}}_{p\to p}
+\le\Kp\cdot n^{\alpha_p}\,\mathrm{S}\cdot 1
+\]
+by Proposition~\ref{prop:similarity}(iv). The final inequality is $\Kp\le2$ from Theorem~\ref{thm:subproduct}.
+\end{proof}
+
+Taking the supremum over polynomials gives Theorem~\ref{thm:C}. Let us record what each ingredient contributes. The window inequality of Theorem~\ref{thm:A} contributes the dimension-free factor $\Kp\le2$ --- the condition number of the diagonal similarity --- and nothing else; the elementary comparison of Proposition~\ref{prop:lpl2} contributes the exponent $n^{\alpha_p}$; von Neumann's inequality contributes the passage from the supremum of $\abs f$ to an operator norm, at no cost; and Theorem~\ref{thm:disc} is what allows the supremum to be taken over the numerical range rather than over a disc. The constant $e$ of \eqref{eq:mt} is replaced by $\Kp$, which is at most $2$ for every $p$ and equals $2$ only at $p=2$.
+
+\begin{remark}[Immediate extension to holomorphic functions on $\Wp(S_w)$; \emph{not formalized}]\label{rem:holomorphic}
+Because $w_k>0$ for $k+1<n$, Propositions~\ref{prop:exist} and~\ref{prop:radius} together with Theorem~\ref{thm:disc} show that $\Wp(S_w)=\{z\in\CC:\abs z\le r\}$ is a closed disc of radius $r>0$, and nilpotency $S_w^{\,n}=0$ makes the Riesz--Dunford holomorphic functional calculus collapse to the degree-$(n-1)$ Taylor polynomial: for every function $f$ holomorphic on an open neighbourhood of $\Wp(S_w)$ and every $N\ge n-1$, the Taylor polynomial $P_N(z)=\sum_{k=0}^{N}\frac{f^{(k)}(0)}{k!}z^k$ satisfies $f(S_w)=P_N(S_w)$ identically while $P_N\to f$ uniformly on $\Wp(S_w)$. Passing to the limit $N\to\infty$ in Theorem~\ref{thm:main} (and radially dilating $z\mapsto\rho z$ with $\rho\uparrow1$ for functions continuous on $\Wp(S_w)$ and holomorphic on its interior) extends \eqref{thm:C} verbatim to $\norm{f(S_w)}_{p\to p}\le\Kp\,n^{\alpha_p}\sup_{z\in\Wp(S_w)}\abs{f(z)}$ for the disc algebra $A(\Wp(S_w))$.
+\end{remark}
+
+\section{The \texorpdfstring{$2\times2$}{2x2} window: affine sharpness and the Blaschke phenomenon}\label{sec:two}
+
+Take $n=2$ and the single weight $w_0=\Kp=p^{1/p}q^{1/q}$. Here the geometry is completely explicit.
+
+\begin{theorem}\label{thm:two}
+Let $1<p<\infty$ and $w_0=\Kp$. Then on $\ell_p^2$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item $\Wp\bigl(S_{(w_0)}\bigr)=\cD$ exactly;
+\item $\norm{S_{(w_0)}e_0}_p=\Kp$ while $\norm{e_0}_p=1$, so every constant $C$ for which $\norm{f(S_{(w_0)})}_{p\to p}\le C\sup_{\Wp}\abs f$ holds for all polynomials satisfies $C\ge\Kp$;
+\item for every affine $f(z)=a_0+a_1z$ and every $\mathrm{S}$ with $\abs f\le \mathrm{S}$ on $\cD$,
+\[
+\norm{f(S_{(w_0)})}_{p\to p}\ \le\ \abs{a_0}+\abs{a_1}\,w_0\ \le\ w_0\,\mathrm{S}=\Kp\,\mathrm{S}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) By Theorem~\ref{thm:sharp2} the maximum of $F_{p,2,w}$ is $1$; Proposition~\ref{prop:radius} turns this into $\abs z\le1$ for every $z\in\Wp$, and Theorem~\ref{thm:disc} into $\cD\subseteq\Wp$.
+
+(ii) $S_{(w_0)}e_0=w_0e_1$, so $\norm{S_{(w_0)}e_0}_p=w_0$. Testing the hypothesis with $f(z)=z$, whose supremum over $\cD$ is $1$ by (i), gives $w_0\le C$.
+
+(iii) Writing $E=S_{(1)}$ for the nilpotent $2\times2$ shift, $f(S_{(w_0)})=a_0I+a_1w_0E$ and the triangle inequality gives $\norm{f(S_{(w_0)})}_{p\to p}\le\abs{a_0}+\abs{a_1}w_0$. For an affine polynomial one has $\abs{a_0}+\abs{a_1}\le\sup_{\cD}\abs f$: evaluate at the unimodular point $z=\theta_0\overline{\theta_1}$, where $\theta_j$ is the unimodular phase of $a_j$, at which the two terms align, so $\abs{f(z)}=\abs{a_0}+\abs{a_1}$. Since $w_0=\Kp\ge1$,
+\[
+\abs{a_0}+\abs{a_1}w_0\le w_0\bigl(\abs{a_0}+\abs{a_1}\bigr)\le w_0\,\mathrm{S} . \qedhere
+\]
+\end{proof}
+
+\begin{remark}[The triangle bound of (iii) is strict]\label{rem:strict}
+Only the inequality in Theorem~\ref{thm:two}(iii) is asserted. The first bound is strict whenever $a_0a_1\ne0$: at $p=2$, $a_0=a_1=1$, $w_0=2$ the operator norm of $I+2E$ is $1+\sqrt2\approx2.41421$, not $3$.
+\end{remark}
+
+\subsection{Higher-degree polynomials and the Blaschke phenomenon across all \texorpdfstring{$p\ne2$}{p != 2}}
+
+Because $S_{(w_0)}^{\,2}=0$, every polynomial acts on $\ell_p^2$ only through $f(0)$ and $f'(0)$. It is therefore natural to ask whether Theorem~\ref{thm:two} extends from affine polynomials to all polynomials, i.e., whether
+\begin{equation}\label{eq:falseclaim}
+\CW\bigl(S_{(\Kp)}\bigr)\ \stackrel{?}{=}\ \Kp=p^{1/p}q^{1/q}\qquad\text{for }p\ne2 .
+\end{equation}
+In fact, equality in \eqref{eq:falseclaim} holds \emph{only} at $p=2$: for every $p\in(1,\infty)\setminus\{2\}$, Blaschke factors strictly beat $\Kp$.
+
+Extending the proof of Theorem~\ref{thm:two}(iii) to general polynomials would require
+\begin{equation}\label{eq:schwarz}
+\abs{f(0)}+\abs{f'(0)}\ \le\ \sup_{\abs z\le1}\abs{f} ,
+\end{equation}
+which holds for affine $f$ (with equality) but fails already for quadratic polynomials: when $\sup_{\cD}\abs f\le1$, the Schwarz--Pick inequality \cite{Pick1916}, \cite[\S I.1]{Garnett2007} gives $\abs{f'(0)}\le1-\abs{f(0)}^2$, with equality on the M\"obius Blaschke family
+\begin{equation}\label{eq:blaschke}
+B_s(z)=\frac{z+s}{1+sz}\qquad(s\in[0,1)),
+\end{equation}
+which is holomorphic on $\abs z<1/s$ (all of $\CC$ when $s=0$), unimodular on $\partial\DD$, and satisfies $B_s(0)=s$, $B_s'(0)=1-s^2$ (at $s=\tfrac12$, $B_{1/2}(0)+B_{1/2}'(0)=\tfrac54$).
+
+\begin{proposition}[Schwarz--Pick variational formula and strict Blaschke excess for all $p\ne2$; \emph{not formalized}]\label{prop:counter}
+Let $1<p<\infty$, let $q=p/(p-1)$, put $\Kp=p^{1/p}q^{1/q}=\kappa_q$, and let $E=S_{(1)}$ on $\CC^2$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item $\CW_{\ell_p^2}\bigl(S_{(\Kp)}\bigr)=\CW_{\ell_q^2}\bigl(S_{(\kappa_q)}\bigr)=\max_{s\in[0,1]}\norm{sI+(1-s^2)\Kp E}_{p\to p}$.
+\item With $m=\min(p,q)$, for every $s\in[0,1]$,
+\[
+\CW_{\ell_p^2}\bigl(S_{(\Kp)}\bigr)\ \ge\ \Bigl(s^m+\bigl((1-s^2)\Kp\bigr)^m\Bigr)^{1/m}.
+\]
+In particular, $\CW_{\ell_p^2}\bigl(S_{(\Kp)}\bigr)>\Kp$ for \emph{every} $p\in(1,\infty)\setminus\{2\}$, and $\CW_{\ell_p^2}\bigl(S_{(\Kp)}\bigr)=\Kp$ holds if and only if $p=2$. At fixed $s=\tfrac12$, the lower bound $\bigl((1/2)^m+(3\Kp/4)^m\bigr)^{1/m}$ already exceeds $\Kp$ for $1<p<p_*\approx1.1571$ (and dually for $p>p_*/(p_*-1)\approx7.365$) and tends to $\tfrac54>1$ as $p\to1^{+}$ or $p\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The reversal permutation $P=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ is an isometry on both $\ell_p^2$ and $\ell_q^2$ satisfying $PE^{\top}P^{-1}=E$. Since $(a_0I+a_1\Kp E)^{\top}=a_0I+a_1\Kp E^{\top}=P(a_0I+a_1\Kp E)P^{-1}$ and Banach-space duality identifies $(\ell_p^2)^*\cong\ell_q^2$, we have $\norm{a_0I+a_1\Kp E}_{p\to p}=\norm{(a_0I+a_1\Kp E)^{\top}}_{q\to q}=\norm{a_0I+a_1\kappa_q E}_{q\to q}$ for all $a_0,a_1\in\CC$, proving $\CW_{\ell_p^2}(S_{(\Kp)})=\CW_{\ell_q^2}(S_{(\kappa_q)})$. Next, conjugation by unimodular phases shows that $\norm{a_0I+a_1\Kp E}_{p\to p}=\norm{\abs{a_0}I+\abs{a_1}\Kp E}_{p\to p}$ is nondecreasing in $\abs{a_0}$ and $\abs{a_1}$ (its nonnegative-cone formula being $\max_{u^p+v^p=1}((\abs{a_0}u)^p+(\abs{a_1}\Kp u+\abs{a_0}v)^p)^{1/p}$). For any polynomial $f$ with $\sup_{\cD}\abs f\le1$, Schwarz--Pick gives $\abs{f'(0)}\le1-\abs{f(0)}^2$, so with $s=\abs{f(0)}\in[0,1]$ one has $\norm{f(S_{(\Kp)})}_{p\to p}\le\norm{sI+(1-s^2)\Kp E}_{p\to p}$. Conversely, for $s\in[0,1)$ the degree-$N$ Taylor polynomials $f_{s,N}$ of $B_s$ converge uniformly to $B_s$ on $\cD$ ($\sup_{\cD}\abs{f_{s,N}}\to1$) while $f_{s,N}(S_{(\Kp)})=sI+(1-s^2)\Kp E$ for all $N\ge1$ (and $f\equiv1$ covers $s=1$), yielding equality in~(i).
+
+(ii) Evaluating $sI+(1-s^2)\Kp E$ at $e_0$ gives $\norm{(sI+(1-s^2)\Kp E)e_0}_p=(s^p+((1-s^2)\Kp)^p)^{1/p}$; combining with the $\ell_p^2\leftrightarrow\ell_q^2$ equality from (i) replaces $p$ by $m=\min(p,q)$. When $p\ne2$ we have $1<m<2$, so as $s\downarrow0$,
+\[
+\Bigl(s^m+\bigl((1-s^2)\Kp\bigr)^m\Bigr)^{1/m}
+=\Kp\Bigl(1-s^2+\frac{s^m}{\Kp^m}+O(s^4)\Bigr)^{1/m}
+=\Kp\Bigl(1+\frac{s^m}{m\,\Kp^m}-s^2+O(s^{\min(2m,4)})\Bigr),
+\]
+and because $m<2$ the positive term $s^m/(m\Kp^m)$ strictly dominates $-s^2$ for small $s>0$. At $p=2$, Theorem~\ref{thm:C} and Theorem~\ref{thm:two}(ii) give $2\le\CW_{\ell_2^2}(S_{(2)})\le2\cdot2^0=2$.
+\end{proof}
+
+The table below compares the fixed-$s=\tfrac12$ and optimal-$s$ Blaschke values against $\Kp$ and Theorem~\ref{thm:C}'s upper bound $\Kp\,2^{\alpha_p}$:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$p$ & $s=1/2$ lower bound & $\max_{s\in[0,1]}\norm{sI+(1-s^2)\Kp E}_{p\to p}$ & $\Kp$ & $\Kp\,2^{\alpha_p}$\\
+\midrule
+$1.001$ & $1.25511$ & $1.25511$ & $1.00793$ & $1.42444$\\
+$1.05$  & $1.36543$ & $1.36795$ & $1.21100$ & $1.65700$\\
+$1.10$  & $1.43287$ & $1.44140$ & $1.35613$ & $1.80074$\\
+$1.50$  & $1.76113$ & $1.89075$ & $1.88988$ & $2.12132$\\
+$3.00$  & $1.55679$ & $1.89075$ & $1.88988$ & $2.12132$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Notice at $p=1.5$ and its conjugate $p=3$ how the fixed $s=\tfrac12$ probe falls below $\Kp\approx1.88988$, whereas optimizing $s\approx0.0445$ gives $1.89075>\Kp$ identically at both conjugate exponents, while remaining strictly below Theorem~\ref{thm:C}'s bound $\Kp\,2^{\alpha_p}\approx2.12132$.
+
+\begin{remark}[Why $p=2$ is unique]\label{rem:openn2}
+Proposition~\ref{prop:counter} reduces $\CW(S_{(\Kp)})$ on $\ell_p^2$ to the two-parameter finite-dimensional maximum
+\[
+\CW\bigl(S_{(\Kp)}\bigr)=\max_{s\in[0,1]}\ \max_{\substack{u,v\ge0\\u^p+v^p=1}}\Bigl((su)^p+\bigl((1-s^2)\Kp u+sv\bigr)^p\Bigr)^{1/p}\ \in\ \bigl[\Kp,\,\Kp\,2^{\alpha_p}\bigr].
+\]
+At $p=2$ ($\alpha_2=0$, $\Kp=2$), $\norm{sI+2(1-s^2)E}_{2\to2}^2=s^2+2(1-s^2)^2+2(1-s^2)\sqrt{(1-s^2)^2+s^2}\le4$ for all $s\in[0,1]$ (at small $s$, $\norm{sI+2(1-s^2)E}_{2\to2}=2-\frac{3}{2}s^2+O(s^4)<2$), because the Euclidean exponent $m=2$ makes the off-diagonal gain $O(s^2)$ lose to the Schwarz--Pick derivative penalty $1-s^2$. As soon as $p\ne2$, $m=\min(p,q)<2$ turns the off-diagonal coordinate gain into $s^m\gg s^2$, breaking equality on both sides of $p=2$.
+\end{remark}
+
+\section{Tapered-chirp lower bounds and the two-sided Young interval}\label{sec:interval}
+
+We now turn the boost mechanism of Section~\ref{sec:young} into the asymptotic lower bound $m^{1/m}\le\Lws(p)$ and prove alongside it that the unweighted truncated shift $S_n$ has exact asymptotic constant $1$, making $S_n$ strictly non-extremal at every $1<p<\infty$.
+
+\begin{theorem}[Algebraic Young interval]\label{thm:interval}
+For every $1<p<\infty$, with $m=\min(p,q)$,
+\[
+1<m^{1/m}\le p^{1/p}q^{1/q}\le2 ,
+\]
+and the right-hand inequality is an equality if and only if $p=2$, where the chain reads $1<\sqrt2\le\sqrt2\cdot\sqrt2=2$.
+\end{theorem}
+
+\begin{proof}
+The left inequality and the middle one are Proposition~\ref{prop:boostfactor}; the right one is Theorem~\ref{thm:subproduct}, and strictness $p^{1/p}q^{1/q}<2$ for $p\ne2$ follows from positivity of the binary entropy defect $\log 2-H(1/p)>0$ at $\alpha=1/p\ne\tfrac12$ (\code{two_mul_entropy_gt_one}, \code{rpow_self_mul_rpow_conj_lt_two_of_ne}, \code{rpow_self_mul_rpow_conj_eq_two_iff}).
+\end{proof}
+
+\subsection{Individual Crouzeix constants and the unweighted shift upper bound}
+
+\begin{definition}[Admissible constants and individual ratio]\label{def:cw}
+For $1<p<\infty$ and an $n\times n$ matrix $T$, we say that $K\in\RR$ is \emph{admissible} for $T$ on $\ell_p^n$ if $\norm{f(T)}_{p\to p}\le K\,\mathrm{S}$ whenever $f(z)=\sum_{k<d}c_kz^k$ satisfies $\abs{f(z)}\le\mathrm{S}$ on $\Wp(T)$. The individual constant $\CW(T)$ is the infimum of all nonnegative admissible constants $K$.
+\end{definition}
+
+\begin{corollary}\label{cor:cwshift}
+Let $1<p<\infty$ and $n\ge2$. For every sequence $w$ with $w_k>0$ for $k+1<n$,
+\[
+0\ \le\ \CW(S_w)\ \le\ \Kp\,n^{\alpha_p}\ \le\ 2\,n^{\alpha_p}.
+\]
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:exist} and Theorem~\ref{thm:main}, then take the infimum over admissible $K\ge0$.
+\end{proof}
+
+For the unweighted shift $S_n=S_{(1,\dots,1)}$, evaluating the window functional directly on the discrete sine mode eliminates the boundary loss $\Kp$ up to $1+O(n^{-1})$. Put $s_j=\sin\frac{\pi(j+1)}{n+1}>0$ for $0\le j<n$. By reflection symmetry $s_{n-1-j}=s_j$ and the trigonometric identity $s_j(s_{j-1}+s_{j+1})=2\cos\frac{\pi}{n+1}\,s_j^2$, one has
+\[
+\sum_{j=0}^{n-2}s_js_{j+1}=\cos\frac{\pi}{n+1}\sum_{j=0}^{n-1}s_j^2 .
+\]
+Setting $u_j=s_j^{2/p}$ and normalising $y_j=\bigl(\sum_{m<n}s_m^2\bigr)^{-1/p}u_j\in\Sigma_{p,n}$, pairing index $j$ with $n-2-j$ and applying $u_ju_{j+1}^{p-1}+u_{j+1}u_j^{p-1}\ge2s_js_{j+1}$ gives $F_{p,n,1}(y)\ge\cos\frac{\pi}{n+1}=:\rho_n>0$. Theorem~\ref{thm:disc} then places the entire closed disc $\{z:\abs z\le\rho_n\}$ inside $\Wp(S_n)$ directly, without taking a convex hull.
+
+\begin{theorem}[Sharp upper bound for the unweighted truncated shift]\label{thm:unwupper}
+Let $1<p<\infty$ and $n\ge2$. Then
+\[
+\CW(S_n)\ \le\ \Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}n^{\alpha_p},
+\qquad\text{and}\qquad
+\lim_{n\to\infty}\Bigl(\cos\frac{\pi}{n+1}\Bigr)^{-(n-1)}=1 .
+\]
+More quantitatively, $1\le\bigl(\cos\frac{\pi}{n+1}\bigr)^{-(n-1)}\le\bigl(1-\frac{\pi^2}{2(n+1)}\bigr)^{-1}$ for all $n\ge4$.
+\end{theorem}
+
+\begin{proof}
+With $\rho_n=\cos\frac{\pi}{n+1}\in(0,1]$ and $D=\diag(1,\rho_n^{-1},\dots,\rho_n^{-(n-1)})$, one has $S_n=D(\rho_nS_n)D^{-1}$, $\norm{D}_{p\to p}\le\rho_n^{-(n-1)}$ and $\norm{D^{-1}}_{p\to p}\le1$. Since $\{z:\abs z\le\rho_n\}\subseteq\Wp(S_n)$, Corollary~\ref{cor:vnC} and Proposition~\ref{prop:lpl2} give $\norm{f(S_n)}_{p\to p}\le\rho_n^{-(n-1)}n^{\alpha_p}\sup_{\Wp(S_n)}\abs f$. Finally $\cos\theta\ge1-\theta^2/2$ and Bernoulli's inequality yield $\rho_n^{n-1}\ge1-\frac{n-1}{2}\bigl(\frac{\pi}{n+1}\bigr)^2\ge1-\frac{\pi^2}{2(n+1)}\to1$.
+\end{proof}
+
+\subsection{Beller--Newman \texorpdfstring{$\ell^1$}{l\^1} reductions for unweighted and boosted shifts}
+
+Both lower bounds reduce to finding polynomials with large coefficient $\ell^1$ sum relative to their supremum on the unit circle, the classical extremal problem of Beller and Newman \cite{BellerNewman1971}.
+
+\begin{lemma}[Unweighted Beller--Newman reduction]\label{lem:bnunw}
+Let $1<p<\infty$, let $N\ge0$, let $K\ge0$ be admissible for $S_N$ on $\ell_p^N$, and let $f(z)=\sum_{k<N}c_kz^k$ satisfy $\abs{f(z)}\le M$ on $\cD$ ($M\ge0$). Then
+\[
+\sum_{k=0}^{N-1}\abs{c_k}\ \le\ K\,M\,N^{1/2-\alpha_p}.
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\Wp(S_N)\subseteq\cD$, we have $\norm{f(S_N)}_{p\to p}\le KM$. When $1<p\le2$, the first column $y=f(S_N)e_0$ has coordinates $y_k=c_k$ and $\norm{y}_p\le KM$; H\"older's comparison $\norm{y}_1\le N^{1-1/p}\norm{y}_p$ gives the claim since $1-1/p=1/2-\alpha_p$. When $p\ge2$, testing the last row of $f(S_N)$ against the unimodular vector $x_j=\overline{\mathrm{phase}(c_{N-1-j})}$ ($\norm{x}_p=N^{1/p}$) aligns all $N$ terms to give $\sum_{k<N}\abs{c_k}=\abs{(f(S_N)x)_{N-1}}\le\norm{f(S_N)x}_p\le KMN^{1/p}$, and $1/p=1/2-\alpha_p$.
+\end{proof}
+
+To carry out the analogous reduction with the boost factor $m^{1/m}$, define on dimension $N=d+1$ ($d\ge1$) the orientation-selected Young-boosted weight sequence
+\begin{equation}\label{eq:wboost}
+w^{\sharp}(p,N)=\begin{cases}
+(p^{1/p},1,1,\dots) &\text{if }1<p\le2,\\
+(1,\dots,1,q^{1/q}) &\text{if }p>2,
+\end{cases}
+\end{equation}
+where in the second branch the boost $q^{1/q}$ sits on $w_{N-2}$. By Theorem~\ref{thm:inclusion}, $\Wp(S_{w^{\sharp}(p,N)})\subseteq\cD$ for every $p>1$ and every $N$. Given any polynomial $P(z)=\sum_{k<d}c_kz^k$, form the shifted polynomial $f(z)=zP(z)=\sum_{k<d}c_kz^{k+1}$: it has zero constant term and satisfies $\sup_{\cD}\abs f\le\sup_{\cD}\abs P$.
+
+\begin{proposition}[Boosted Beller--Newman reduction]\label{prop:bnboost}
+Let $1<p<\infty$, let $d\ge1$, let $K\ge0$ be admissible for $S_{w^{\sharp}(p,d+1)}$ on $\ell_p^{d+1}$, and let $P(z)=\sum_{k<d}c_kz^k$ satisfy $\abs{P(z)}\le M$ on $\cD$ ($M\ge0$). Then
+\[
+m^{1/m}\sum_{k=0}^{d-1}\abs{c_k}\ \le\ K\,M\,d^{1/2-\alpha_p},\qquad m=\min(p,q).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\Wp(S_{w^{\sharp}(p,d+1)})\subseteq\cD$ and $\abs{zP(z)}\le M$ on $\cD$, we have $\norm{f(S_{w^{\sharp}(p,d+1)})}_{p\to p}\le KM$ for $f(z)=zP(z)$.
+
+If $1<p\le2$, then $m=p$, $w^{\sharp}=w^{(1)}$, and Proposition~\ref{prop:amplify} gives $f(S_{w^{(1)}})e_0=p^{1/p}f(S_1)e_0=(0,p^{1/p}c_0,\dots,p^{1/p}c_{d-1})$. Restricting to the last $d$ coordinates and applying H\"older on $\CC^d$ yields $p^{1/p}\sum_{k<d}\abs{c_k}\le d^{1-1/p}\norm{f(S_{w^{(1)}})e_0}_p\le KMd^{1/2-\alpha_p}$.
+
+If $p>2$, then $m=q$, and $w^{\sharp}=w^{(\mathrm{last})}$ on $\CC^{d+1}$ carries weight $q^{1/q}$ on edge $d-1\to d$ and $1$ on all earlier edges. Every path of length $k+1\ge1$ terminating at row $d$ traverses edge $d-1\to d$ once and no other boosted edge, so row $d$ of $S_{w^{(\mathrm{last})}}^{\,k+1}$ equals $q^{1/q}$ times row $d$ of $S_1^{\,k+1}$. Testing against $x\in\CC^{d+1}$ defined by $x_j=\overline{\mathrm{phase}(c_{d-1-j})}$ for $0\le j<d$ and $x_d=0$ (so $\norm{x}_p=d^{1/p}$ rather than $(d+1)^{1/p}$) gives
+\[
+\bigl(f(S_{w^{(\mathrm{last})}})x\bigr)_d=q^{1/q}\sum_{k=0}^{d-1}\abs{c_k},
+\]
+whence $q^{1/q}\sum_{k<d}\abs{c_k}\le\norm{f(S_{w^{(\mathrm{last})}})x}_p\le KMd^{1/p}=KMd^{1/2-\alpha_p}$.
+\end{proof}
+
+\subsection{The Gaussian-tapered quadratic chirp}
+
+Following the smooth-taper philosophy of Bombieri and Bourgain \cite[\S\S2--3]{BombieriBourgain2009}, we weight Littlewood's quadratic phase $e^{\pi i k^2/n}$ by a sum of shifted Gaussians so that Poisson summation on $\mathbb{Z}$ evaluates every Fourier transform analytically. For integers $n\ge1$, $L\ge0$ and $\varepsilon>0$ define
+\[
+w_{n,\varepsilon}(k)=\sqrt\varepsilon\sum_{j=0}^{n-1}e^{-\pi\varepsilon(k-j)^2},\qquad
+a_k=w_{n,\varepsilon}(k)\,e^{\pi i k^2/n}\quad(k\in\mathbb{Z}),
+\]
+and truncate to the window $-L\le k<n+L$ by setting
+\[
+P_{n,L,\varepsilon}(z)=\sum_{i=0}^{n+2L-1}a_{i-L}\,z^i .
+\]
+Write $\Theta(t)=1+\frac{2e^{-t}}{1-e^{-t}}$ for the Jacobi theta majorant ($\sum_{m\in\mathbb{Z}}e^{-tm^2}\le\Theta(t)$ for $t>0$).
+
+\begin{proposition}[Poisson-summation estimates for the tapered chirp]\label{prop:chirp}
+For all $n\ge1$, $L\ge0$, $\varepsilon>0$ and $d\ge n+2L$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em]
+\item On the closed unit disc $\cD$,
+\[
+\sup_{z\in\cD}\abs{P_{n,L,\varepsilon}(z)}\ \le\ \sqrt n\,(1+n^2\varepsilon^2)^{1/4}\Theta(\pi/\varepsilon)
+\ +\ n\sqrt2\,e^{-\pi\varepsilon L^2/2}\Theta(2\pi/\varepsilon).
+\]
+\item The coefficient $\ell^1$ mass satisfies
+\[
+\sum_{i=0}^{d-1}\bigl\lvert\widehat{P_{n,L,\varepsilon}}(i)\bigr\rvert
+\ \ge\ n\ -\ n\sqrt2\,e^{-\pi\varepsilon L^2/2}\Theta(2\pi/\varepsilon).
+\]
+\item Choosing $(n,L,\varepsilon)=(r^8,r^7,r^{-10})$ with $r=\max\{r'\ge1:r'^8+2r'^7\le d\}$ ($d\ge3$), the resulting lower envelope $\eta(d)=(r^4/\sqrt d)\,\rho_{\mathrm{chirp}}(r)$ satisfies $\lim_{d\to\infty}\eta(d)=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By the maximum modulus principle it suffices to bound $P_{n,L,\varepsilon}(e^{i\theta})$ on the unit circle. For the bi-infinite series $\sum_{k\in\mathbb{Z}}a_ke^{ik\theta}$, exchanging the finite sum over $j<n$ with the Gaussian sum over $k\in\mathbb{Z}$ and applying complex Gaussian Poisson summation turns the $j$-th window sum into a dual series with real Gaussian moduli of scale $\pi\varepsilon/(1+n^2\varepsilon^2)$ evaluated at $mn-j-n\theta/(2\pi)$. Summing over $0\le j<n$ and $m\in\mathbb{Z}$ reassembles a single shifted periodised Gaussian over $\mathbb{Z}$, bounded via real Poisson summation by $\sqrt n\,(1+n^2\varepsilon^2)^{1/4}\Theta(\pi/\varepsilon)$. Splitting $\abs{k-j}^2\ge L^2/2+\abs{k-j}^2/2$ outside $[-L,n+L)$ bounds the truncation tail in both the supremum and the $\ell^1$ sum by $n\sqrt2\,e^{-\pi\varepsilon L^2/2}\Theta(2\pi/\varepsilon)$, while $\sqrt\varepsilon\sum_{x\in\mathbb{Z}}e^{-\pi\varepsilon x^2}=\sum_{m\in\mathbb{Z}}e^{-\pi m^2/\varepsilon}\ge1$ gives $\sum_{k\in\mathbb{Z}}w_{n,\varepsilon}(k)\ge n$. Under $(n,L,\varepsilon)=(r^8,r^7,r^{-10})$, one has $n\varepsilon=r^{-2}\to0$, $\varepsilon L^2=r^4\to\infty$ and $r^4/\sqrt d\to1$, so $\eta(d)\to1$.
+\end{proof}
+
+\subsection{Exact unweighted limit, non-extremality, and the two-sided interval}
+
+Combining Lemma~\ref{lem:bnunw}, Proposition~\ref{prop:bnboost} and Proposition~\ref{prop:chirp} completes the proof of Theorem~\ref{thm:D}.
+
+\begin{theorem}[Asymptotic constant $1$ for the unweighted shift]\label{thm:unwone}
+For every $1<p<\infty$ and $N\ge3$, $\CW(S_N)\ge N^{\alpha_p}\eta(N)$, and consequently
+\[
+\lim_{N\to\infty}N^{-\alpha_p}\CW(S_N)=1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Applying Lemma~\ref{lem:bnunw} to $P_{r^8,r^7,r^{-10}}$ with $r$ as in Proposition~\ref{prop:chirp}(iii) gives $K\ge N^{\alpha_p}\eta(N)$ for every admissible $K\ge0$, hence $\CW(S_N)\ge N^{\alpha_p}\eta(N)$. Sandwiching between $\eta(N)\to1$ and Theorem~\ref{thm:unwupper} yields $N^{-\alpha_p}\CW(S_N)\to1$.
+\end{proof}
+
+\begin{theorem}[Boosted lower bound and strict non-extremality of $S_N$]\label{thm:nonext}
+Let $1<p<\infty$ and $m=\min(p,q)$. For every $N\ge4$,
+\[
+N^{-\alpha_p}\CW\bigl(S_{w^{\sharp}(p,N)}\bigr)\ \ge\ m^{1/m}\Bigl(\frac{N-1}{N}\Bigr)^{\alpha_p}\eta(N-1)\ \xrightarrow[N\to\infty]{}\ m^{1/m}>1 .
+\]
+In particular, for every $\delta>0$, eventually in $N$ there exists a positive weight sequence $w$ with $\Wp(S_w)\subseteq\cD$ and $\CW(S_w)\ge(m^{1/m}-\delta)N^{\alpha_p}$; and eventually in $N$,
+\[
+\CW\bigl(S_{w^{\sharp}(p,N)}\bigr)\ \ge\ \frac{1+m^{1/m}}{2}\,\CW(S_N)\ >\ \CW(S_N).
+\]
+\end{theorem}
+
+\begin{proof}
+Apply Proposition~\ref{prop:bnboost} with $d=N-1\ge3$ to $P_{r^8,r^7,r^{-10}}$; since $((N-1)/N)^{\alpha_p}\to1$ and $\eta(N-1)\to1$, the normalised lower envelope converges to $m^{1/m}>1$ (Proposition~\ref{prop:boostfactor}). Comparing with Theorem~\ref{thm:unwone} gives the final inequality once $N^{-\alpha_p}\CW(S_N)\le\frac{1+3m^{1/m}}{2(1+m^{1/m})}$ and the boosted envelope exceeds $\frac{1+3m^{1/m}}{4}$.
+\end{proof}
+
+\begin{theorem}[The two-sided Young--Euler--Lagrange interval for $\Lws(p)$]\label{thm:lambdaws}
+For $1<p<\infty$ and $n\in\NN$, put $\sigma_p(n)=\sup_{w>0}n^{-\alpha_p}\CW(S_w)$ (where the supremum runs over sequences with $w_k>0$ for $k+1<n$) and $\Lws(p)=\limsup_{n\to\infty}\sigma_p(n)$. Then
+\[
+1\ <\ m^{1/m}\ \le\ \liminf_{n\to\infty}\sigma_p(n)\ \le\ \Lws(p)\ \le\ p^{1/p}q^{1/q}\ \le\ 2 .
+\]
+\end{theorem}
+
+\begin{proof}
+For $n\ge2$, Corollary~\ref{cor:cwshift} gives $0\le\sigma_p(n)\le p^{1/p}q^{1/q}$, while for $n\ge4$ Theorem~\ref{thm:nonext} gives $\sigma_p(n)\ge m^{1/m}((n-1)/n)^{\alpha_p}\eta(n-1)\to m^{1/m}$. Passing to $\liminf$ and $\limsup$ of the bounded sequence $\sigma_p$ and applying Theorem~\ref{thm:interval} concludes the proof.
+\end{proof}
+
+\begin{theorem}[Exact Hilbert-space value $\Lws(2)=2$]\label{thm:lambda2}
+For every $1<p<\infty$ and every $n\ge2$, $\sigma_p(n)\ge n^{-\alpha_p}p^{1/p}q^{1/q}$. In particular, at $p=2$ ($\alpha_2=0$) one has $\sigma_2(n)=2$ for every $n\ge2$, and consequently
+\[
+\liminf_{n\to\infty}\sigma_2(n)\ =\ \Lws(2)\ =\ 2 .
+\]
+\end{theorem}
+
+\begin{proof}
+For $\varepsilon>0$ define the positive weight sequence $w_\varepsilon=(\Kp,\varepsilon,\varepsilon,\dots)$ on $\ell_p^n$. For any unit vector $x\in\ell_p^n$, applying Young's inequality $(p^{1/p}\abs{x_0})(q^{1/q}\abs{x_1}^{p-1})\le\abs{x_0}^p+\abs{x_1}^p\le1$ on edge $0$ and $\varepsilon\abs{x_j}\abs{x_{j+1}}^{p-1}\le\varepsilon(\abs{x_j}^p/p+\abs{x_{j+1}}^p/q)$ on edges $1\le j\le n-2$ yields $\abs{\ip{S_{w_\varepsilon}x}{J_px}}\le1+\varepsilon$, so $\Wp(S_{w_\varepsilon})\subseteq(1+\varepsilon)\cD$. Testing $f(z)=z$ at $e_0$ gives $\norm{S_{w_\varepsilon}e_0}_p=\Kp$, whence $\CW(S_{w_\varepsilon})\ge\Kp/(1+\varepsilon)$ and $\sigma_p(n)\ge n^{-\alpha_p}\Kp/(1+\varepsilon)$. Letting $\varepsilon\downarrow0$ gives $\sigma_p(n)\ge n^{-\alpha_p}\Kp$. At $p=2$, $\alpha_2=0$ and $\kappa_2=2$, so $2\le\sigma_2(n)\le2$ by Corollary~\ref{cor:cwshift}.
+\end{proof}
+
+\section{Numerical verification}\label{sec:stand}
+
+An independent numerical verification stand (\texttt{scripts/\allowbreak verify\_\allowbreak lp\_\allowbreak shift\_\allowbreak young\_\allowbreak euler\_\allowbreak lagrange.py}) cross-checks every stage of the formal theory. Spatial numerical radii are computed by sequential least-squares quadratic programming on the nonnegative orthant under $\sum_jx_j^p=1$ with forty random restarts, supplemented by the uniform start, single-edge starts and an order-preserving homogeneous power iterate, followed by a Newton polish on the Euler--Lagrange system in $(x,r)$. Every computed maximiser across all checks and benchmarks is certified against the four stationarity identities of Lemmas~\ref{lem:partition} and~\ref{lem:exponent} to tolerance $10^{-9}$ (escalating clamped double-precision windows to adaptive multiprecision); because the constrained optimiser sees only $F$ and the sphere constraint, those four identities act as an independent first-order optimality certificate.
+
+The recorded run (seed $20261216$) passes all nine correctness checks and all eight independent quantitative benchmarks with zero uncertified maximisers across all suites:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.4em]
+\item \emph{Boosted Young inclusions.} Across $50$ configurations ($p\in\{1.2,1.5,2,3,6\}$, $M\in\{2,3,5,8,12\}$, both boost orientations) the numerical radius never exceeds~$1$; the largest value observed is $0.99567594328253$ at $p=1.2$, $M=12$, boosted-last, matching the dual boosted-first radius at $p=6$ to $1.1\cdot10^{-16}$ (worst duality gap $3.3\cdot10^{-16}$ across all $25$ pairs, at $p=3$, $M=2$).
+\item \emph{Window sub-product bound.} Across $240$ random positive windows and $4737$ sub-window index pairs there are zero violations; the largest ratio to $\Kp$ is $0.9999999999999937$.
+\item \emph{Stationarity certificates.} All $240$ random windows are certified: $205$ directly in IEEE~754 double precision (worst residual $3.2\cdot10^{-10}$) and $35$ sharply decaying windows in adaptive $50$- to $200$-digit extended precision (worst residual $2.7\cdot10^{-34}$). When weights decay rapidly, extremal coordinates drop far below $10^{-16}$ because $x_j$ enters $F$ through $x_j^{\,p-1}$, clamping double-precision multipliers while the double-precision and extended-precision numerical radii agree to relative difference at most $1.5\cdot10^{-14}$.
+\item \emph{Prefix-maximum matrix similarity and polynomial Crouzeix bound.} Across the same $240$ windows, the matrix identity $S_w=D(rS_{\widetilde w})D^{-1}$ holds to relative entrywise error below $10^{-15}$, $\max_jL_j/\min_jL_j\le\Kp$ holds throughout (reaching $1.3322056912494393$ against $\Kp=1.3322056912494478$ at $p=12$), and degree-$8$ random complex polynomials satisfy Theorem~\ref{thm:C} on every window.
+\item \emph{Sharp right endpoint $\Kp\le2$.} On a grid of $9\,900\,002$ exponents no point exceeds $2$; the grid maximum is $2.0$ at $p=2$ ($50$-digit residual $2.7\cdot10^{-51}$).
+\item \emph{The $2\times2$ window.} For $p\in\{1.2,1.5,2,3,6,12,40\}$ at $w_0=\Kp$, the numerical radius agrees with $1$ to $1.4\cdot10^{-15}$ (exact in $60$-digit arithmetic), $f(z)=z$ achieves $\Kp$ to $2.2\cdot10^{-16}$, and $420$ random affine polynomials confirm both $\norm{f(S_{(w_0)})}_{p\to p}\le\Kp\sup_{\cD}\abs f$ and strictness of the triangle bound $\norm{a_0I+a_1w_0E}_{p\to p}<\abs{a_0}+\abs{a_1}w_0$ whenever $a_0a_1\ne0$ (at $p=2$, $a_0=a_1=1$, $w_0=2$ one obtains $1+\sqrt2\approx2.4142135624<3$).
+\item \emph{Exact attainment at every length $M\ge2$.} Across all $42$ pairs $(p,M)$ with $p\in\{1.2,1.5,2,3,6,12\}$ and $M\in\{2,3,4,5,6,8,12\}$, the two-sidedly boosted window of Theorem~\ref{thm:sharpM} achieves $r=1$ and $\prod(w_k^\flat/r)=\Kp$ to $60$ decimal digits (worst deficit $3.1\cdot10^{-61}$). At $M=3$ an independent bisection on $\log(w_1/w_0)$ reproduces $q^{1/q}/p^{1/p}$ to $15$ digits, and transverse zero-mean log-weight perturbations lower the ratio quadratically. By contrast, a non-extremal three-weight window such as $(6.2606,\allowbreak 0.1356,\allowbreak 1.6186)$ at $p=12$ rounds to ratio $1.0$ in double precision while carrying a genuine $60$-digit deficit of $1.30\cdot10^{-20}$ below the boosted optimum $(1.230076,\allowbreak 1.000000,\allowbreak 1.083028)$.
+\item \emph{Non-degeneracy of $[m^{1/m},\,\Kp]$.} Across $2\,080\,001$ exponents, $1<m^{1/m}\le\Kp\le2$ holds without exception, collapsing smoothly to~$1$ as $p\to1^{+}$ or $p\to\infty$ and reaching $[\sqrt2,2]$ at $p=2$.
+\item \emph{Tapered-chirp lower witnesses and non-extremality of $S_N$.} Evaluating the single-vector Beller--Newman lower witness of Proposition~\ref{prop:bnboost} for the shifted Gaussian-tapered quadratic chirp $f(z)=zP_{N-1}(z)$ on $\ell_p^N$ ($N\in\{65,257,1025\}$, using a $32\,768$-point FFT on the unit circle) shows that already at $N=257$ and $N=1025$ this single-vector lower bound on $N^{-\alpha_p}\norm{f(S_{w^{\sharp}(p,N)})}_{p\to p}/\sup_{\mathbb{T}}\abs f$ strictly exceeds the exact unweighted upper bound $\bigl(\cos\frac{\pi}{N+1}\bigr)^{-(N-1)}$ across every tested exponent $p\in\{1.2,1.5,2,3,6\}$: at $N=1025$, where $\bigl(\cos\frac{\pi}{1026}\bigr)^{-1024}=1.00481$, the boosted lower witness reaches $1.08588$ ($p=1.2$, $m^{1/m}=1.16408$), $1.25086$ ($p=1.5$, $m^{1/m}=1.31037$), $1.38519$ ($p=2$, $m^{1/m}=\sqrt2\approx1.41421$), $1.19759$ ($p=3$) and $1.06372$ ($p=6$), while the formal analytic envelope $\rho_{\mathrm{chirp}}(r)$ reaches $0.9999962$ at $r=16$.
+\end{enumerate}
+
+Simple projected gradient ascent is intentionally avoided in the stand because boundary stalling on $\Sigma_{p,M}$ under-estimates $r$ and artificially inflates $\prod(w_k/r)$ (for instance on the five-weight benchmark $(3.784,4.577,4.829,5.147,0.513)$ at $p=6$, whose certified radius is $4.3976969412506035$). All figures in this section are floating-point and multiprecision illustrations complementing the machine-checked Lean proofs.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item \emph{Pinning down $\Lws(p)$ inside $[m^{1/m},\,p^{1/p}q^{1/q}]$ for $p\ne2$.} Theorem~\ref{thm:lambda2} settles the Hilbert-space value $\Lws(2)=2$, while for $p\in(1,\infty)\setminus\{2\}$ Theorem~\ref{thm:lambdaws} places $\Lws(p)$ inside the strictly non-degenerate interval $[m^{1/m},\,p^{1/p}q^{1/q}]\subset(1,2)$. One-sided boosting amplifies either the first column or the last row without disturbing $\Wp(S_w)\subseteq\cD$, giving $m^{1/m}$ as $n\to\infty$ (whereas $\varepsilon$-padded $2\times2$ witnesses decay like $n^{-\alpha_p}$ when $\alpha_p>0$), while two-sided boosting $(p^{1/p},1,\dots,1,q^{1/q})$ attains the full window sub-product $p^{1/p}q^{1/q}$ (Theorem~\ref{thm:sharpM}) across edges separated by $n-1$ steps. What is the exact value of $\Lws(p)$ for $p\in(1,\infty)\setminus\{2\}$?
+\item \emph{General operators on $\ell_p^n$.} Question~5.17 of M\"uller and Tomilov \cite{MullerTomilov2026} (Question~4.18 in v1) asks whether $\CW_{n,p}=\sup_{T\in\mathcal L(\ell_p^n)}\CW(T)\le C_p\,n^{\alpha_p}$ holds across all operators on $\ell_p^n$. Theorem~\ref{thm:C} establishes this for positive weighted shifts with $C_p=p^{1/p}q^{1/q}\le2$ (and Remark~\ref{rem:holomorphic} extends it immediately to holomorphic functions because $\Wp(S_w)$ is a disc and $S_w$ is nilpotent); does an $O_p(n^{\alpha_p})$ polynomial or rational functional calculus bound --- or the universal factor $2$ --- persist for general non-nilpotent operators $T\in\mathcal L(\ell_p^n)$ whose spatial numerical range $\Wp(T)$ need not be convex?
+\item \emph{Closed-form $2\times2$ constant for $p\ne2$.} Proposition~\ref{prop:counter} reduces $\CW(S_{(\Kp)})$ on $\ell_p^2$ to $\max_{s\in[0,1]}\norm{sI+(1-s^2)\Kp E}_{p\to p}$ and shows that it strictly exceeds $\Kp$ for every $p\ne2$. Does this finite-dimensional variational maximum admit an explicit algebraic or closed-form expression in $p\in(1,\infty)\setminus\{2\}$, and what is its exact asymptotic expansion around $p=2$?
+\item \emph{Formalising uniqueness of the extremal window.} Supplying the equality characterisation in the weighted arithmetic--geometric mean inequality in Lean would turn Remark~\ref{rem:unique} (uniqueness of the two-sidedly boosted window up to scaling) into a formal theorem alongside Theorem~\ref{thm:sharpM}.
+\end{enumerate}
+
+\section{Scope and limitations}\label{sec:limits}
+
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.4em]
+\item Theorems~\ref{thm:C} and~\ref{thm:D} treat truncated \emph{weighted shifts} $S_w$ on $\ell_p^n$ rather than arbitrary operators $T\in\mathcal L(\ell_p^n)$.
+\item Polynomial functional calculus bounds are formalised with $\sup_{z\in\Wp(S_w)}\abs{f(z)}$ supplied as an upper-bound hypothesis (and collected into the infimum $\CW(T)$ in Definition~\ref{def:cw}); the immediate disc-algebra extension via nilpotency is recorded in Remark~\ref{rem:holomorphic} and not formalised in Lean.
+\item Remark~\ref{rem:unique} (uniqueness of the extremal window up to scaling), Remark~\ref{rem:holomorphic}, Proposition~\ref{prop:counter} (the $n=2$ Schwarz--Pick variational formula and strict Blaschke excess across all $p\ne2$), and the ``only if'' equality clause of Lemma~\ref{lem:young} are proved in the text and marked \emph{(not formalized)}; every other theorem, proposition, lemma and corollary of Sections~\ref{sec:prelim}--\ref{sec:interval}, including strictness $p^{1/p}q^{1/q}<2$ for $p\ne2$, the formal \code{liminf}/\code{limsup} interval for $\Lws(p)$ in Theorem~\ref{thm:lambdaws}, and the exact evaluation $\Lws(2)=2$ in Theorem~\ref{thm:lambda2}, is machine-checked in Lean~4.
+\item All numerical results in Section~\ref{sec:stand} are floating-point and multiprecision computations provided for independent illustration.
+\end{enumerate}
+
+\section{Provenance of the formal development}\label{sec:scope}
+
+\begingroup\raggedright
+To keep the repository self-contained on Lean~\texttt{v4.36.0} and Mathlib~\texttt{v4.36.0} while maintaining transparent attribution, we record the exact provenance of all six modules ($591$ public declarations):
+\begin{itemize}[leftmargin=2.2em]
+\item \texttt{LpSpatialNumericalRange.lean} ($2654$ lines, $159$ declarations) is carried, with the root namespace renamed and minor Lean~\texttt{v4.36.0} tactic updates, from the author's earlier archive \cite{SerikovLpSpatial2026} (\texttt{lp-spatial-numerical-range-lean}, Zenodo DOI \texttt{10.5281/zenodo.25173372}). It provides Definition~\ref{def:pairing} (\code{pairingN}, \code{spatialRangeN}, \code{dualC}, \code{phase}), the binary-entropy inequality \code{two_mul_entropy_gt_one}, and the self-contained $2\times2$ slice-ellipse and tridiagonal Toeplitz formalisation of \cite{MullerTomilov2026,SerikovLpSpatial2026}; every declaration of this module is marked \emph{(carried)} in Table~\ref{tab:lean}.
+\item \texttt{YoungBoostedShift.lean} ($634$ lines, $47$ declarations), \texttt{ShiftVonNeumann.lean} ($908$ lines, $91$ declarations), \texttt{EulerLagrangeSubProduct.lean} ($1589$ lines, $91$ declarations) and \texttt{AsymptoticShiftInterval.lean} ($1104$ lines, $67$ declarations) are developed from scratch for the present paper: they contain the boosted Young inclusions, existence and strict positivity of window maximisers, the Euler--Lagrange partition of unity and coordinate cancellation, the telescoping sub-product inequality and its exact attainment for all $M\ge2$, von Neumann's inequality via discrete Parseval and the finite nilpotent Sz.-Nagy--Foia\c{s} diagonal-defect model, the $\ell_p/\ell_2$ norm comparison, path-based disc inclusion, prefix-maximum diagonal similarity, Theorem~\ref{thm:main} and Theorem~\ref{thm:two}.
+\item \texttt{TaperedChirpAsymptotics.lean} ($2192$ lines, $136$ declarations) adapts the sine-vector calculation for $S_n$ and the Poisson-summation core of the Gaussian-tapered quadratic chirp from \texttt{TruncatedShiftAsymptoticOne.lean} and \texttt{TruncatedShiftTaperedChirpLowerBound.lean} of \cite{SerikovLpSpatial2026} (streamlined via Theorem~\ref{thm:disc} so that no convex-hull step is needed), and combines them with new formalisations of \code{crouzeixConst}, strictness $p^{1/p}q^{1/q}<2$ for $p\ne2$ (\code{rpow_self_mul_rpow_conj_lt_two_of_ne}, \code{rpow_self_mul_rpow_conj_eq_two_iff}), the orientation-selected boosted shift \code{wBoost}, last-row amplification \code{boostLast_poly_lastRow}, the boosted Beller--Newman reduction \code{boostFactor_mul_coeff_sum_le}, strict asymptotic non-extremality of $S_N$ (\code{eventually_unitShift_strictly_subextremal}), the formal \code{liminf}/\code{limsup} interval for $\Lws(p)$ (\code{lambdaWS_mem_young_interval}), and the exact Hilbert-space evaluation $\Lws(2)=2$ (\code{shiftSupRatio_two_eq_two}, \code{lambdaWS_two_eq_two}).
+\end{itemize}\par
+\endgroup
+
+\appendix
+\section{Correspondence with the Lean~4 formalisation}\label{app:lean}
+
+The formal library comprises six proof modules under \texttt{LpShiftYoungEulerLagrange/}, the root import file \texttt{LpShiftYoungEulerLagrange.lean} and \texttt{AxiomAudit.lean}, totalling $591$ public declarations. Running \texttt{lake env lean AxiomAudit.lean} verifies via \verb|#print axioms| that every one of them depends solely on subsets of the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, with no \texttt{sorry}, no custom axioms and no \texttt{native\_decide}. Table~\ref{tab:lean} places all $591$ declarations in exact one-to-one correspondence with the results of the text: every declaration audited appears once in the table, and every entry of the table is audited.
+
+Structural conventions of the formalisation:
+\begingroup\raggedright
+\begin{itemize}[leftmargin=2.2em]
+\item Vectors of $\ell_p^n$ are functions $\mathtt{Fin}\ n\to\CC$ and operators are matrices; the finite $\ell_p$ norm \code{lpNorm} and the operator-bound predicate \code{OpNormLe} are defined in \texttt{ShiftVonNeumann.lean} and reused downstream. In \texttt{TaperedChirpAsymptotics.lean}, \code{HasCrouzeixBound} and \code{crouzeixConst} package admissible polynomial bounds into the infimum $\CW(T)$, and \code{shiftSupRatio} and \code{lambdaWS} formalise $\sup_{w>0}n^{-\alpha_p}\CW(S_w)$ and $\Lws(p)=\limsup_{n\to\infty}\sigma_p(n)$ directly via \code{sSup} and \code{Filter.limsup}.
+\item Window data live in $\NN\to\RR$ rather than $\mathtt{Fin}\ M\to\RR$: a point of $\Sigma_{p,M}$ is a nonnegative sequence supported in $[0,M)$ of $\ell_p$ norm one (\code{Sphere}), which removes index-casting noise from the Euler--Lagrange manipulations. Shift weights are likewise sequences $\NN\to\RR$, constrained only at the effective indices $k+1<n$.
+\item The stationary datum of Definition~\ref{def:stationary} is the structure \code{Stationary}, carrying $1<p$, $2\le M$, positivity of weights and coordinates, $0<r$, and the Euler--Lagrange equations; \code{stationary_of_maximiser} constructs it from any maximiser with $r=F(y)$, using \code{maximiser_coord_pos} (proved unconditionally by mass redistribution).
+\item Theorem~\ref{thm:sharpM} (\code{subProduct_bound_sharp_of_three_le}) returns the \code{Stationary} datum at the extremal point alongside the value of the product, certifying equality on the exact hypothesis of \code{subProduct_le}.
+\item The disc inclusion (\code{closedBall_subset_spatialRangeN}) is proved from the explicit path \code{pathVec} and the intermediate value theorem, and is reused directly on \code{sineSphere} in \code{closedBall_cos_subset_spatialRangeN_unitShift}.
+\item Polynomials acting on matrices are represented as \code{matPoly c d B}$=\sum_{k<d}c_kB^k$; in \texttt{TaperedChirpAsymptotics.lean}, \code{chirpPoly} is evaluated on the closed unit disc as a Mathlib polynomial $\CC[X]$ so that the complex maximum modulus principle (\code{norm_eval_le_of_norm_le}) transfers the Poisson-summation circle bound to $\cD$, and \code{chirpPoly_eval_eq_sum} bridges it back to \code{matPoly}.
+\end{itemize}\par
+\endgroup
+
+Declarations of \texttt{LpSpatialNumericalRange.lean} are marked \emph{(carried)}; see Section~\ref{sec:scope}.
+
+\begingroup
+\tiny
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}l@{}}
+\caption{Results of the paper and the corresponding Lean declarations.}\label{tab:lean}\\
+\toprule
+Result & Declarations\\
+\midrule
+\endfirsthead
+\toprule
+Result & Declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Definition~\ref{def:pairing} (carried) & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairingN}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRangeN}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairing2}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRange}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.dualC}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.dualC_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.mul_dualC}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairingN_smul}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairingN_eq_mass_smul}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.mem_spatialRange_iff}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairing2_unimodular}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.exists_pairing_eq}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.InW}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.UnitFin}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.unitVec}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.eq_unitVec_comb}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_eq_one_of_rpow}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.phase}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_phase}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_mul_phase}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.conj_phase_mul}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.conj_mul_self_of_norm_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.exp_neg_arg_mul}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.conj_exp_neg}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.emon}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gfac}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.hasDerivAt_emon}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.hasDerivAt_emon_deriv}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.hasDerivAt_gfac}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.apply_ofLp}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.toReal_pos_of_one_lt}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): norming functionals & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.dualityMap}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.dualityMap_apply}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.dualityMap_norming}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.eq_dualityMap_of_norming}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.existsUnique_norming_functional}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.hasDerivAt_norm_add_mul_rpow}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_withLp_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_withLp_two_eq_one_iff}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.lumerNumericalRange}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.lumerNumericalRange_eq_spatialRange}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.muller_tomilov_piLp2_lumer_starConvex}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): the $\ell_p^2$ slice geometry & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_pos}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.continuous_betaF}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.continuous_gammaF}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_eq_gammaF_mul}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_four}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_four}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_tparam}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_tparam}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.betaF_deriv2}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.gammaF_deriv2}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.wpt}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairing2_param}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.unit_sphere_param}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.ellipseSetE}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.ellipse_form}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.angle_of_ellipse}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.scale_axis}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.filled_of_axes}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.filled_tube}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tube_ivt}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.edge}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.edge_polar}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.re_rotated_edge}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.re_pairing_le}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.one_sub_inv_ne_zero}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): pinch points and star-shapedness & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rStar}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rStar_mem}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rStar_pinch}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rStar_paper_example}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pinch_iff}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pinch_iff_ratio}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pinch_unique}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.concaveOn_axisPlus}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.concaveOn_axisMinus_left}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.concaveOn_axisMinus_right}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.concaveOn_of_pos_comb_beta_gamma}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.axes_bound_of_sign}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.axisMinus_sign_left}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.axisMinus_sign_right}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.star_of_axes_bound}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.star_center_rStar}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.star_center_of_const_sign}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.star_shaped_of_diag_eq}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.starKernel}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.mem_starKernel_of}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRange_star_shaped}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.muller_tomilov_lp2_always_star_shaped}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.muller_tomilov_lp2_always_star_shaped'}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): $\ell_p$ direct sums of blocks & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.IsBlockSum12}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairingN_fromBlocks}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRangeN_fromBlocks}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRangeN_reindex}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRangeN_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spatialRangeN_two}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.starKernel_fromBlocks}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.star_center_convexJoin}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.lp_block_one_two_always_star_shaped}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.sum_sq_le_card_mul_Lp}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_rpow_smul_sum}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): tridiagonal Toeplitz support function & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.shiftR}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.sum_shiftR}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiagApply}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiagPairing}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiagPairing_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.ProbFin}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.supportTerm}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.supportSum}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiag_support_eq}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.toeplitzRangeFin}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.shift_range_subset_closedBall}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiag_upper_bound_strict_gap}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.two_mul_entropy_gt_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spectralEllipse}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.spectralEllipse_im_le}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.periodicWitness}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.pairing_periodicWitness}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.periodic_point_mem_closure}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.thickening_condition_iff}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.exists_delta_ne_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiag_thickening_nonvacuous}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.tridiag_strict_thickening_beyond_ellipse}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.sum_range_two_mul}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.sum_range_two_mul_real}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.sum_geom_le_one}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): the chiral four-cycle & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralEdge}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.norm_supportTerm_eq_chiralEdge}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralEdge_fourth_powers}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralWeights}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralWeights_sum}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralChain}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiralChain_probFin}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.two_periodic_unequal_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.two_periodic_stationary_root}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.two_periodic_stationary_ratio}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.two_periodic_stationary_ratios_reciprocal}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiral_four_cycle_beats_two_periodic}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.chiral_chain_exceeds_two_periodic}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.exists_unit_pairing_exceeds_two_periodic}\\
+\addlinespace[2pt]
+\S\ref{sec:scope} (carried): real-power identities & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_key1}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_key2}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_mul_self_sub_two}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_sub_two_mul_sq}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_pow_conj}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_pow_inv}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_inv_pow_sub_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_rpow_inv'}\\*
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_quarter_pow_four}\\
+ & \lean{LpShiftYoungEulerLagrange.LpSpatialNumericalRange.rpow_three_quarter_pow_four}\\
+\addlinespace[2pt]
+Definition~\ref{def:shift} & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.shiftMat_apply}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.unitShiftMat}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.shiftMat_mulVec_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.shiftMat_mulVec_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.shiftMat_mulVec_succ}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.unitShiftMat_mulVec_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.unitShiftMat_mulVec_succ}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.ext0}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.ext0_coe}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.ext0_of_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.ext0_of_lt}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.sum_ext0_rpow}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.sum_range_shift}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.pairingN_shiftMat}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.norm_dualC}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.rpow_inv_self}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.e0}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.e0_apply}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.ext0_e0}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:young}, \eqref{eq:edgesum} & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.young_edge}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.young_edge_boost_first}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.young_edge_boost_last}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.norm_pairingN_le_edge_sum}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirstW}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirstW_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirstW_of_ne}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostLastW}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostLastW_self}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostLastW_of_ne}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirst_edge_sum_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostLast_edge_sum_le}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:inclusion} & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.norm_pairingN_boostFirst_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.spatialRangeN_boostFirst_subset_closedBall}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.norm_pairingN_boostLast_le}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.spatialRangeN_boostLast_subset_closedBall}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:amplify} & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirst_pow_mulVec_e0}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.unitShift_pow_mulVec_e0}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirst_column_eq_smul}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFirst_poly_column}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:boostfactor} & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostExp}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFactor}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.one_lt_conjExponent}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.one_lt_boostExp}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostExp_le_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.one_lt_boostFactor}\\
+ & \lean{LpShiftYoungEulerLagrange.YoungBoostedShift.boostFactor_le_mul}\\
+\addlinespace[2pt]
+Definition~\ref{def:window}, \eqref{eq:conj} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.qOf}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.qOf_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.one_lt_qOf}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.one_div_qOf}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.one_div_qOf_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.one_div_p_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.inv_p_add_inv_qOf}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_mul_self}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.self_mul_rpow}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_sub_one_mul_self}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.continuous_rpow_const}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_p_rpow_inv}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_inv_rpow_p}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_p_rpow_inv_qOf}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.Sphere}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.continuous_F}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sphere_le_one}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.isClosed_sphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.isCompact_sphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.unif}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.unif_mem}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_unif}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_two}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.fill}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:exist} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.exists_isMaxOn_sphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.max_value_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.fill_mem}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.fill_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_fill_sub_ge}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.not_max_of_zero_left}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.not_max_of_zero_right}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.maximiser_coord_pos}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:stationary} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.gradA}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.gradB}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.gradEL}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.pert}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.pertDeriv}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.pert_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.pert_mem}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.hasDerivAt_pert_coord}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.hasDerivAt_F_pert}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.isLocalMax_F_pert}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.gradEL_mul_rpow_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sum_gradA_add_gradB_mul}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sum_gradEL_mul_self}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.Stationary}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.stationary_of_maximiser}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.exists_stationary}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.stationary_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.stationary_mid}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.stationary_last}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:partition} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.uCoef}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.vCoef}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.uCoef_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.vCoef_last}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.uCoef_add_vCoef_pred}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.vCoef_add_uCoef_succ}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.uCoef_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.uCoef_le_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.vCoef_pos}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.vCoef_le_one}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:exponent} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_uCoef_mul_rpow_vCoef}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:subproduct} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.subProduct_le_aux}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.subProduct_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_self_mul_rpow_conj_le_two}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.rpow_self_mul_rpow_conj_two}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:sharp2} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sharpPoint}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sharpPoint_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sharpPoint_one}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.sharpPoint_mem}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_sharpPoint}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_le_one_of_sharp_weight}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.subProduct_bound_sharp}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:sharpM} & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedWeight}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedWeight_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedWeight_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedWeight_mid}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedWeight_last}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.young_edge}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boosted_term}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boosted_bound_sum}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_boostedWeight_le_one}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint_mid}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint_last}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.boostedPoint_mem}\\
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.F_boostedPoint}\\*
+ & \lean{LpShiftYoungEulerLagrange.EulerLagrangeSubProduct.subProduct_bound_sharp_of_three_le}\\
+\addlinespace[2pt]
+Definition~\ref{def:opnorm} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.sum_rpow_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rpow_rpow_one_div}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_eq_one_of_sum}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_smul}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_add_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.OpNormLe}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.OpNormLe.mono}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.OpNormLe.mul}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.OpNormLe.add}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.OpNormLe.smul}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_diagonal}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.unitShiftMat_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.shiftMat_pow_apply}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.shiftMat_pow_self}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.unitShiftMat_pow_apply}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wprod}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wprod_def}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wprod_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wprod_succ}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:sq2} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_eq_inner}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_self}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_smul_right}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_sum_right}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_mulVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.norm_ip_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.sq2}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.sq2_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.sq2_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.sqrt_sq2_eq_norm}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.lpNorm_two_eq_sqrt}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ofReal_norm_sq}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_of_sq2}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:parseval}, Theorem~\ref{thm:vnA} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vext}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vext_coe}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vext_of_lt}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vext_of_ge}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.polyEval}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.polyEval_def}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vecEval}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.vecEval_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.cauchyCoeff}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.cauchyCoeff_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.cauchyCoeff_eq_mulVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.cauchyCoeff_sum}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rou}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rou_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rou_primitive}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.norm_rou}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rou_pow_eq_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.conj_rou_pow_mul}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.rou_orth}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.parseval}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.partA_sq}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_poly_unitShiftMat}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:blockshift} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.blockShift}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.blockShift_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.blockShift_pow}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.blockShift_conjTranspose_mulVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.kron_one_mulVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.partA_block}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:vnB} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wpred}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wpred_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.wpred_succ}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.dfct}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.dfct_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.one_sub_wpred_sq_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.dfct_sq}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.shiftMat_conjTranspose_mulVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.shiftMat_conjTranspose_pow_self}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.defectTerm}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.defectTerm_def}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.defect_ip}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.dfct_ip}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap_apply}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap_ip}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap_comp}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap_pow}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.modelMap_ip_pow}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.ip_poly}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.partB_sq}\\
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_poly_shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_poly_shiftMat_of_le_one}\\
+\addlinespace[2pt]
+Corollary~\ref{cor:vnC} & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_poly_smul_shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.ShiftVonNeumann.opNormLe_two_poly_smul_shiftMat_of_le_one}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:lpl2} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.rpow_sub_one_mul_self'}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.sum_rpow_le_rpow_sum}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.lpNorm_le_lpNorm}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.lpNorm_le_card_rpow_mul_lpNorm}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.opNormLe_of_opNormLe_two}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:radius} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.dualC_ofReal}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.embed}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.ext0_embed}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.norm_embed}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.sum_rpow_embed}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.F_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pairingN_shiftMat_embed}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.edge_sum_eq_F}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.isGreatest_norm_spatialRangeN}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.opNormLe_shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.shiftMat_congr}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.sum_range_eq_F}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:disc} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.sum_rpow_e0}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.lpNorm_e0}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.lpNorm_shiftMat_mulVec_e0}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.zero_mem_spatialRangeN_shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.dualC_unit_mul}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.spatialRangeN_shiftMat_rotate}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_one}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_base_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_rpow}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pathVec_mem_sphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.continuous_pathVec_coord}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.continuous_F_pathVec}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.closedBall_subset_spatialRangeN}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:similarity} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.one_le_rpow_mul_rpow_conj}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.subProd}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.subProd_self}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.subProd_succ_right}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax_def}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax_ne_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.one_le_prefMax}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.mul_prefMax_le_prefMax_succ}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.wTilde}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.wTilde_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.wTilde_le_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefDiag}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefDiagInv}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefDiag_mul_prefDiagInv}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefDiagInv_mul_prefDiag}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.shiftMat_eq_diag_conj}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.prefMax_sup_div_inf_le}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:main} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.matPoly}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.matPoly_conj}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.opNormLe_matPoly_shiftMat}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.opNormLe_matPoly_shiftMat_two}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:two} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.spatialRangeN_shiftMat_two_eq_closedBall}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.le_of_crouzeix_bound_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.norm_add_norm_le_of_affine_bound}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.sq_shiftMat_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.pow_shiftMat_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.matPoly_shiftMat_two}\\
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.opNormLe_affine_shiftMat_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.crouzeix_two_affine}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:interval} & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.young_interval}\\*
+ & \lean{LpShiftYoungEulerLagrange.AsymptoticShiftInterval.young_interval_right_eq_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.rpow_self_mul_rpow_conj_lt_two_of_ne}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.rpow_self_mul_rpow_conj_eq_two_iff}\\
+\addlinespace[2pt]
+Definition~\ref{def:cw}, Corollary~\ref{cor:cwshift} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.HasCrouzeixBound}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.hasCrouzeixBound_shiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst_shiftMat_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst_shiftMat_le_two}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:unwupper} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineVec}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineVec_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineVec_symm}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_sineVec_mul_succ}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sinePow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sinePow_pos}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sinePow_rpow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.pairTerm}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineValue}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_sineVec_sq_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.two_mul_le_pair}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cos_le_sineValue}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cos_pi_div_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineSphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sineSphere_mem_sphere}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.F_unit_sineSphere}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.closedBall_cos_subset_spatialRangeN_unitShift}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cosDiag}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cosDiagInv}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cosDiag_mul_cosDiagInv}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cosDiagInv_mul_cosDiag}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.unitShiftMat_eq_cosDiag_conj}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.hasCrouzeixBound_unitShiftMat_cos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst_unitShiftMat_le}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_cos_inv_pow_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.one_le_cos_inv_pow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.one_sub_le_cos_pow}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.one_sub_pi_sq_div_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.cos_inv_pow_le_explicit}\\
+\addlinespace[2pt]
+Lemma~\ref{lem:bnunw} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.spatialRangeN_unitShift_subset_closedBall}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.lpNorm_one_eq_sum}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_apply_le_lpNorm}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.matPoly_unitShift_mulVec_e0}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.unitShift_pow_lastRow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.matPoly_unitShift_lastRow}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.coeff_sum_le_of_hasCrouzeixBound_unitShift}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:bnboost} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.wBoost}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.wBoost_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.spatialRangeN_wBoost_subset_closedBall}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.shiftCoeff}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_shiftCoeff_mul_pow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.matPoly_shiftCoeff}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.wprod_boostLast_lastRow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostLast_pow_lastRow_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostLast_poly_lastRow}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostFactor_eq_of_le_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostFactor_eq_of_two_lt}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostFactor_mul_coeff_sum_le}\\
+\addlinespace[2pt]
+Proposition~\ref{prop:chirp} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_eval_le_of_norm_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.summable_cexp_quad}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.summable_quad}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.summable_rexp_quad}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.thetaMajorant}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.thetaMajorant_anti}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.one_le_thetaMajorant}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tsum_rexp_shift_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.window_term_eq}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.summable_window_term}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.dual_exponent_re}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_tsum_window_le}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_tsum_mul_add}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.gaussWindow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpCoeff}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpSupBound}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.gaussWindow_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_chirpCoeff_mul}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.summable_gaussWindow}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirp_term_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_tsum_chirp_le_sum}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_norm_window_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_tsum_chirp_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_range_shift_int}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpPoly}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpPoly_coeff}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpPoly_eval_eq_sum}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpPoly_eval_circle}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpTail}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.gauss_tail_le}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.one_le_sqrt_mul_tsum_gauss}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tsum_gaussWindow_eq}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.sum_Ico_gaussWindow_ge}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tail_gaussWindow_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.norm_chirpPoly_eval_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.coeff_sum_chirpPoly_ge_range}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpErr}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpRatio}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpTail_param}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpSupBound_param}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpErr_nonneg}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_thetaMajorant_one}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_natCast_pow_atTop}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_chirpErr_zero}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_pow_mul_chirpErr_zero}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_chirpRatio_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpScale}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpScale_spec}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_chirpScale}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_ratio_poly_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.chirpLower}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_chirpLower_one}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.factor_mul_chirpLower_le}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:unwone} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.unitShift_crouzeix_ge_chirpLower}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.le_crouzeixConst_unitShiftMat}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_unitShift_crouzeix_ratio_one}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:nonext} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.wBoost_crouzeix_ge_chirpLower}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.le_crouzeixConst_wBoost}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostedChirpLower}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostedChirpLower_le_crouzeixRatio_wBoost}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.tendsto_boostedChirpLower}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.eventually_exists_weightedShift_crouzeix_ge}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.eventually_unitShift_strictly_subextremal}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:lambdaws} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.shiftSupRatio}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.lambdaWS}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.shiftSupRatio_nonneg}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixRatio_le_shiftSupRatio}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.shiftSupRatio_le}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostedChirpLower_le_shiftSupRatio}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.boostFactor_le_liminf_shiftSupRatio}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.lambdaWS_le_young}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.lambdaWS_mem_young_interval}\\
+\addlinespace[2pt]
+Theorem~\ref{thm:lambda2} & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.padTwoWeight}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.padTwoWeight_pos}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.spatialRangeN_padTwoWeight_subset}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.crouzeixConst_padTwoWeight_ge}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.young_mul_rpow_le_shiftSupRatio}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.shiftSupRatio_two_eq_two}\\
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.liminf_shiftSupRatio_two_eq_two}\\*
+ & \lean{LpShiftYoungEulerLagrange.TaperedChirpAsymptotics.lambdaWS_two_eq_two}\\
+\end{longtable}
+\endgroup
+
+\noindent\textbf{Statements proved or discussed only in the text.} The following items are analytical or heuristic remarks not included in the formal library:
+\begingroup\raggedright
+\begin{itemize}[leftmargin=2.2em]
+\item The ``only if'' direction of the equality clause $a^ps^p=b^qt^p$ in Lemma~\ref{lem:young} (the formalisation proves the inequality and verifies equality directly at the extremal points), and uniqueness of the extremal window up to a positive common factor in Remark~\ref{rem:unique} (which relies on the equality characterisation in the weighted arithmetic--geometric mean inequality).
+\item The disc-algebra functional calculus extension via nilpotency in Remark~\ref{rem:holomorphic}.
+\item Proposition~\ref{prop:counter}, including transposition duality, uniform convergence of the Taylor truncations of the Blaschke factors \eqref{eq:blaschke}, the Schwarz--Pick variational formula, and the strict inequality $\CW(S_{(\Kp)})>\Kp$ across all $p\ne2$, together with the numerical table and expansion in Remark~\ref{rem:openn2}.
+\item The motivation remarks in Section~\ref{sec:vn} (why three naive one-step reductions from contractive weighted shifts to $S_1$ fail) and Remark~\ref{rem:rt} (why Riesz--Thorin interpolation is unnecessary).
+\item All numerical evaluations of Section~\ref{sec:stand} and the open questions of Section~\ref{sec:open}.
+\end{itemize}\par
+\endgroup
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
